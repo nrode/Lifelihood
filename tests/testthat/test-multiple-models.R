@@ -161,13 +161,8 @@ test_that("multiple distribution rows work with group-by-group replicates", {
 })
 
 test_that("convergence compares replicates within each model and seeds are preserved", {
-  captured <- list()
   local_mocked_bindings(
     lifelihood_fit = function(lifelihoodData, config, seeds, temp_dir, ...) {
-      captured[[length(captured) + 1]] <<- list(
-        seeds = seeds,
-        temp_dir = temp_dir
-      )
       structure(
         list(
           likelihood = if (lifelihoodData$dist$mortality == "exp") {
@@ -177,7 +172,9 @@ test_that("convergence compares replicates within each model and seeds are prese
           },
           lifelihoodData = lifelihoodData,
           dist = lifelihoodData$dist,
-          config = config
+          config = config,
+          seeds = seeds,
+          temp_dir = temp_dir
         ),
         class = "lifelihoodResults"
       )
@@ -187,24 +184,30 @@ test_that("convergence compares replicates within each model and seeds are prese
 
   data <- multiple_model_data()
   seeds <- c(1, 2, 3, 4)
-  expect_no_warning(lifelihood(
-    data,
-    config = multiple_model_config(),
-    seeds = seeds
+  expect_no_warning(
+    result <- lifelihood(
+      data,
+      config = multiple_model_config(),
+      seeds = seeds
+    )
+  )
+  expect_identical(result$all_models[[1]]$seeds, seeds)
+  expect_identical(result$all_models[[2]]$seeds, seeds)
+  expect_false(identical(
+    result$all_models[[1]]$temp_dir,
+    result$all_models[[2]]$temp_dir
   ))
-  expect_identical(captured[[1]]$seeds, seeds)
-  expect_identical(captured[[2]]$seeds, seeds)
-  expect_false(identical(captured[[1]]$temp_dir, captured[[2]]$temp_dir))
 
-  captured <- list()
   set.seed(1)
-  expect_no_warning(lifelihood(
-    data,
-    config = multiple_model_config(),
-    n_fit = 2
-  ))
-  expect_length(captured, 4)
-  expect_equal(length(unique(lapply(captured, function(x) x$seeds))), 4)
+  expect_no_warning(
+    result <- lifelihood(
+      data,
+      config = multiple_model_config(),
+      n_fit = 2
+    )
+  )
+  expect_length(result$all_models, 4)
+  expect_length(unique(lapply(result$all_models, "[[", "seeds")), 4)
 })
 
 test_that("simulation inputs and custom default bounds require one model", {
