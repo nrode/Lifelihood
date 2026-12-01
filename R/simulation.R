@@ -472,10 +472,10 @@ simulate_life_history_tradeoff <- function(
 #' @export
 simulate_life_history <- function(
   object,
+  seed = NULL,
   event = c("all", "mortality", "reproduction", "maturity"),
   newdata = NULL,
   visits = NULL,
-  seed = NULL,
   remove_exact_clutch_dates = TRUE
 ) {
   if (!is.null(seed)) {

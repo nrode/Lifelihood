@@ -69,8 +69,8 @@ test_that("split_data_by_groups creates correct sub-datasets", {
     sex_end = 1,
     mat_start = 5,
     mat_end = 10,
-    death_start = 20,
-    death_end = 30
+    mortality_start = 20,
+    mortality_end = 30
   )
 
   mock_data <- list(
@@ -82,8 +82,8 @@ test_that("split_data_by_groups creates correct sub-datasets", {
     maturity_start = "mat_start",
     maturity_end = "mat_end",
     clutchs = c(),
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     dist = data.frame(
       mortality = "wei",
       maturity = "gam",
@@ -131,11 +131,11 @@ test_that("lifelihood with group_by_group=TRUE and n_fit > 1 works end-to-end", 
     sex = "sex",
     sex_start = "sex_start",
     sex_end = "sex_end",
-    maturity_start = "mat_start",
-    maturity_end = "mat_end",
+    maturity_start = "maturity_start",
+    maturity_end = "maturity_end",
     clutchs = clutchs,
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     covariates = c("par"),
     dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
   )
@@ -210,11 +210,11 @@ test_that("lifelihood rejects seeds when group_by_group=TRUE and n_fit > 1", {
     sex = "sex",
     sex_start = "sex_start",
     sex_end = "sex_end",
-    maturity_start = "mat_start",
-    maturity_end = "mat_end",
+    maturity_start = "maturity_start",
+    maturity_end = "maturity_end",
     clutchs = clutchs,
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     covariates = c("par"),
     dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
   )

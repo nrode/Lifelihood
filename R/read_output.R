@@ -10,7 +10,11 @@
 #' @param covariates Vector containing the names of the covariates.
 #' @param config A complete configuration list.
 #' @param MCMC Perform MCMC sampling of the parameter after
-#' convergence to estimate their 95% confidence interval.
+#' convergence to estimate their confidence interval.
+#' @param prob Numeric vector of length two with the lower and upper
+#' probabilities used to compute the MCMC confidence interval of each
+#' parameter. Only used when `MCMC > 0`. Default is `c(0.025, 0.975)`,
+#' i.e. a 95% confidence interval.
 #' @param path_config Deprecated alias for `config`.
 #'
 #' @return An object of class `lifelihoodResults` with all results
@@ -22,8 +26,11 @@ read_output_from_file <- function(
   covariates = NULL,
   config = NULL,
   MCMC,
-  path_config = NULL
+  path_config = NULL,
+  prob = c(0.025, 0.975)
 ) {
+  prob <- validate_prob(prob)
+
   if (!is.null(path_config)) {
     if (!is.null(config)) {
       stop("Supply only one of `config` and deprecated `path_config`.")
@@ -108,6 +115,9 @@ read_output_from_file <- function(
 
   if (!is.null(inverse_hessian)) {
     results$vcov <- -inverse_hessian
+    variances <- diag(results$vcov)
+    variances[variances < 0] <- NA_real_
+    results$se <- stats::setNames(sqrt(variances), results$effects$name)
   }
 
   if (MCMC > 0) {
@@ -119,19 +129,45 @@ read_output_from_file <- function(
     results$mcmc_vcov <- mcmc$vcov
     mcmc$vcov <- NULL
 
-    mcmc_se_df <- mcmc |> as.data.frame()
-    mcmc_se_df$name <- rownames(mcmc_se_df)
-    rownames(mcmc_se_df) <- NULL
-    colnames(mcmc_se_df) <- c("mcmc_estimation", "mcmc_stderror", "name")
+    mcmc_se_df <- data.frame(
+      name = names(mcmc_sample),
+      mcmc_estimation = as.numeric(mcmc$est),
+      mcmc_stderror = mcmc$se
+    )
 
     results$mcmc_se <- mcmc_se_df
+
+    results$mcmc_prob <- prob
+    mcmc_ci <- apply(
+      results$mcmc_sample,
+      2,
+      stats::quantile,
+      probs = prob,
+      na.rm = TRUE
+    )
+    mcmc_ci_df <- data.frame(
+      name = colnames(results$mcmc_sample),
+      mcmc_lower = as.numeric(mcmc_ci[1, ]),
+      mcmc_upper = as.numeric(mcmc_ci[2, ])
+    )
+    results$mcmc_ci <- mcmc_ci_df
 
     results$effects <- results$effects |>
       left_join(
         results$mcmc_se,
         by = "name"
       ) |>
-      relocate(mcmc_estimation, mcmc_stderror, .before = parameter)
+      left_join(
+        results$mcmc_ci,
+        by = "name"
+      ) |>
+      relocate(
+        mcmc_estimation,
+        mcmc_stderror,
+        mcmc_lower,
+        mcmc_upper,
+        .before = parameter
+      )
   }
 
   class(results) <- "lifelihoodResults"

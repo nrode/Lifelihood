@@ -7,7 +7,13 @@
 datapierrick <- read.csv(here::here(
   "data_internals/raw_data/DataPierrick/100%mort_Pierrick211genoparinteraction.csv"
 )) |>
-  rename_with(~ sub("^pon_", "clutch_", .x), starts_with("pon_"))
+  rename_with(~ sub("^pon_", "clutch_", .x), starts_with("pon_")) |>
+  rename(
+    mortality_start = death_start,
+    mortality_end = death_end,
+    maturity_start = mat_start,
+    maturity_end = mat_end
+  )
 usethis::use_data(datapierrick)
 
 # Make `datadaphnia` available

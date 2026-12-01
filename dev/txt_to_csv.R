@@ -100,8 +100,8 @@ txt_to_csv <- function(txt_path) {
       1:max_clutches,
       function(i) paste0(c("pon_start_", "pon_end_", "pon_size_"), i)
     )),
-    "death_start",
-    "death_end"
+    "mortality_start",
+    "mortality_end"
   )
 
   colnames(final_data) <- column_names

@@ -684,8 +684,8 @@ build_simulation_lifelihood_data <- function(
       clutch_start1 = 1e-6,
       clutch_end1 = right_censoring_date * 0.99,
       clutch_size1 = max_clutch_size,
-      death_start = 1e-6,
-      death_end = right_censoring_date * 0.99
+      mortality_start = 1e-6,
+      mortality_end = right_censoring_date * 0.99
     )
 
   lifelihoodData <- list(
@@ -696,8 +696,8 @@ build_simulation_lifelihood_data <- function(
     maturity_start = "maturity_start",
     maturity_end = "maturity_end",
     clutchs = c("clutch_start1", "clutch_end1", "clutch_size1"),
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     dist = dist,
     covariates = covariates,
     block = block,

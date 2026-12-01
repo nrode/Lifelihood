@@ -69,31 +69,13 @@ parameter uses. This example uses:
 
 ```{r}
 simulation_config <- list(
-  mortality = list(
-    expt_death = 1,
-    survival_param2 = 1,
-    ratio_expt_death = "not_fitted",
-    prob_death = "not_fitted",
-    sex_ratio = "not_fitted"
-  ),
-  maturity = list(
-    expt_maturity = 1,
-    maturity_param2 = 1,
-    ratio_expt_maturity = "not_fitted"
-  ),
+  mortality = list(expt_death = 1, survival_param2 = 1),
+  maturity = list(expt_maturity = 1, maturity_param2 = 1),
   reproduction = list(
     expt_reproduction = 1,
     reproduction_param2 = 1,
     n_offspring = 1,
-    increase_death_hazard = 1,
-    tof_decay = "not_fitted",
-    increase_death_hazard_n_offspring = "not_fitted",
-    lin_decrease_hazard = "not_fitted",
-    quad_decrease_hazard = "not_fitted",
-    lin_change_n_offspring = "not_fitted",
-    quad_change_n_offspring = "not_fitted",
-    tof_n_offspring = "not_fitted",
-    fitness = "not_fitted"
+    increase_death_hazard = 1
   )
 )
 ```
@@ -222,8 +204,8 @@ simulated_lifelihood_data <- as_lifelihoodData(
   clutchs = clutchs,
   # `simulate_life_history()` names the mortality event `mortality_start` /
   # `mortality_end`, so point the death columns at those.
-  death_start = "mortality_start",
-  death_end = "mortality_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
   covariates = c("par", "spore"),
   dist = data.frame(mortality = "wei", maturity = "wei", reproduction = "wei"),
   matclutch = FALSE

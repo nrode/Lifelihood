@@ -7,7 +7,7 @@ test_that("omitted event columns do not change a partial-fit likelihood", {
     ) |>
     slice_head(n = 150)
   stripped_df <- df |>
-    select(-mat_start, -mat_end, -starts_with("clutch_"))
+    select(-maturity_start, -maturity_end, -starts_with("clutch_"))
 
   make_mortality_data <- function(data) {
     as_lifelihoodData(
@@ -15,8 +15,8 @@ test_that("omitted event columns do not change a partial-fit likelihood", {
       sex = "sex",
       sex_start = "sex_start",
       sex_end = "sex_end",
-      death_start = "death_start",
-      death_end = "death_end",
+      mortality_start = "mortality_start",
+      mortality_end = "mortality_end",
       covariates = c("par", "spore"),
       dist = data.frame(mortality = "wei")
     )
@@ -50,7 +50,7 @@ test_that("omitted death columns do not affect a maturity-only likelihood", {
     mutate(par = as.factor(par)) |>
     slice_head(n = 150)
   stripped_df <- df |>
-    select(-death_start, -death_end)
+    select(-mortality_start, -mortality_end)
 
   make_maturity_data <- function(data) {
     as_lifelihoodData(
@@ -58,8 +58,8 @@ test_that("omitted death columns do not affect a maturity-only likelihood", {
       sex = "sex",
       sex_start = "sex_start",
       sex_end = "sex_end",
-      maturity_start = "mat_start",
-      maturity_end = "mat_end",
+      maturity_start = "maturity_start",
+      maturity_end = "maturity_end",
       covariates = "par",
       dist = data.frame(maturity = "gam")
     )

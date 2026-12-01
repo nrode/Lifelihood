@@ -6,16 +6,18 @@
 \usage{
 simulate_life_history(
   object,
+  seed = NULL,
   event = c("all", "mortality", "reproduction", "maturity"),
   newdata = NULL,
   visits = NULL,
-  seed = NULL,
   remove_exact_clutch_dates = TRUE
 )
 }
 \arguments{
 \item{object}{A fitted \code{lifelihoodResults} object created either with \code{\link[=lifelihood]{lifelihood()}} or
 \code{\link[=create_simulation_input]{create_simulation_input()}}.}
+
+\item{seed}{Optional integer. If provided, sets the random seed for reproducibility.}
 
 \item{event}{Character string specifying the event(s) to simulate.
 Must be one of \code{"mortality"}, \code{"maturity"}, \code{"reproduction"}, or \code{"all"}.
@@ -33,8 +35,6 @@ one column named exactly \code{visit}. For each block, \code{visit} corresponds 
 ages where the events of individuals have been recorded. Supplying \code{visits}
 enables censoring; use \code{\link[=get_visits]{get_visits()}} to derive visit data from the fitted
 data, or pass a custom visit data frame.}
-
-\item{seed}{Optional integer. If provided, sets the random seed for reproducibility.}
 
 \item{remove_exact_clutch_dates}{Logical. Whether to remove exact simulated
 clutch-date columns from the output. If \code{FALSE}, these columns are kept

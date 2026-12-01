@@ -37,6 +37,8 @@ jobs:
 
       - name: Run R CMD check
         shell: Rscript {0}
+        env:
+          _R_CHECK_EXECUTABLES_EXCLUSIONS_: "true"
         run: |
           devtools::check(
             document = FALSE,

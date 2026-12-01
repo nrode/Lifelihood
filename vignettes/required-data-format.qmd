@@ -34,7 +34,7 @@ Let's create a simple dataset with just 7 observations and columns for all three
 - `sex_end`: Column name containing the second date of the interval in which the sex was determined.
 - `maturity_start` and `maturity_end`: Column names for the maturity interval. Required when fitting maturity or reproduction.
 - `clutchs`: Vector containing the names of the clutch columns. Required when fitting reproduction. The order should be: first clutch first date, first clutch second date, first clutch size, second clutch first date, second clutch second date, second clutch size, and so on. If the observation with the most clutches has 10 clutches, the vector must contain 10 x 3 = 30 elements (three elements per clutch: first date, second date, and size).
-- `death_start` and `death_end`: Column names for the death interval. Required when fitting mortality or reproduction.
+- `mortality_start` and `mortality_end`: Column names for the death interval. Required when fitting mortality or reproduction.
 - `geno`: Column name of the first covariate to add to the input data file.
 
 ```{r}
@@ -53,8 +53,8 @@ df <- data.frame(
   clutch_start3 = c(7, NA, NA, 6, NA, NA, 5),
   clutch_end3 = c(8, NA, NA, 7, NA, NA, 6),
   clutch_size3 = c(1, NA, NA, 1, NA, NA, 2),
-  death_start = c(8, 11, 0, 11, 0, 7, 9),
-  death_end = c(12, 11, 1, 12, 1, 8, 10),
+  mortality_start = c(8, 11, 0, 11, 0, 7, 9),
+  mortality_end = c(12, 11, 1, 12, 1, 8, 10),
   geno = c(1, 3, 1, 0, 2, 0, 1)
 )
 ```

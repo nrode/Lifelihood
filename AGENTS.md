@@ -10,7 +10,7 @@
 - Do not try to compile entire project unless asked to
 - Use Air (`air format . --check`) and Jarl (`jarl check .`) to check for code quality
 - Always use devtools and never pkgdown or testthat
-- Never manually updates *.rd files, always use `devtools::document()`
+- Never manually updates \*.rd files, always use `devtools::document()`
 - Use `devtools::load_all()` for loading latest version
 - Use `devtools::test()` for testing
 - Since testing suite takes a lot of time, only test relevant files unless it's necessary
@@ -40,8 +40,8 @@ dataLFH <- as_lifelihoodData(
   maturity_start = "mat_start",
   maturity_end = "mat_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "death_start",
+  mortality_end = "death_end",
   covariates = c("geno", "type"),
   dist = c(mortality = "gam", maturity = "lgn", reproduction = "wei")
 )

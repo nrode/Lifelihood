@@ -40,11 +40,11 @@
 #'  sex = "sex",
 #'  sex_start = "sex_start",
 #'  sex_end = "sex_end",
-#'  maturity_start = "mat_start",
-#'  maturity_end = "mat_end",
+#'  maturity_start = "maturity_start",
+#'  maturity_end = "maturity_end",
 #'  clutchs = clutchs,
-#'  death_start = "death_start",
-#'  death_end = "death_end",
+#'  mortality_start = "mortality_start",
+#'  mortality_end = "mortality_end",
 #'  matclutch = FALSE,
 #'  covariates = c("par", "geno"),
 #'  dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
@@ -129,7 +129,7 @@ compute_fitted_event_rate <- function(
   fitted_params <- names(lifelihoodResults$formula)
 
   if (event == "mortality") {
-    end_col <- lifelihoodData$death_end
+    end_col <- lifelihoodData$mortality_end
     family <- lifelihoodData$dist[["mortality"]]
     covar <- c(
       lifelihoodResults$formula$expt_death,
@@ -428,11 +428,11 @@ compute_fitted_event_rate <- function(
 #'  sex = "sex",
 #'  sex_start = "sex_start",
 #'  sex_end = "sex_end",
-#'  maturity_start = "mat_start",
-#'  maturity_end = "mat_end",
+#'  maturity_start = "maturity_start",
+#'  maturity_end = "maturity_end",
 #'  clutchs = clutchs,
-#'  death_start = "death_start",
-#'  death_end = "death_end",
+#'  mortality_start = "mortality_start",
+#'  mortality_end = "mortality_end",
 #'  matclutch = FALSE,
 #'  covariates = c("par", "geno"),
 #'  dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
@@ -486,15 +486,15 @@ compute_observed_event_rate <- function(
     # Use death columns for determining alive status.
     # Start_col and death_col are defined after for
     # reproduction event.
-    death_start_col <- lifelihoodData$death_start
-    death_end_col <- lifelihoodData$death_end
+    mortality_start_col <- lifelihoodData$mortality_start
+    mortality_end_col <- lifelihoodData$mortality_end
     maturity_start_col <- lifelihoodData$maturity_start
     maturity_end_col <- lifelihoodData$maturity_end
     start_col <- "clutch_start"
     end_col <- "clutch_end"
   } else if (event == "mortality") {
-    start_col <- lifelihoodData$death_start
-    end_col <- lifelihoodData$death_end
+    start_col <- lifelihoodData$mortality_start
+    end_col <- lifelihoodData$mortality_end
   } else if (event == "maturity") {
     start_col <- lifelihoodData$maturity_start
     end_col <- lifelihoodData$maturity_end
@@ -655,8 +655,8 @@ compute_reproduction_intervals <- function(lifelihoodData, verbose = TRUE) {
   # Use death columns for determining alive status.
   # Start_col and death_col are defined after for
   # reproduction event.
-  death_start_col <- lifelihoodData$death_start
-  death_end_col <- lifelihoodData$death_end
+  mortality_start_col <- lifelihoodData$mortality_start
+  mortality_end_col <- lifelihoodData$mortality_end
   maturity_start_col <- lifelihoodData$maturity_start
   maturity_end_col <- lifelihoodData$maturity_end
 
@@ -670,7 +670,7 @@ compute_reproduction_intervals <- function(lifelihoodData, verbose = TRUE) {
   }
 
   # Identify individuals whose time of death is right censored
-  id_censored <- as.vector(newdata[, death_end_col] == right_censoring_date)
+  id_censored <- as.vector(newdata[, mortality_end_col] == right_censoring_date)
   if (length(id_censored) > 0 && verbose) {
     message(glue(
       "The death of individuals {paste0(which(id_censored), collapse=', ')} is right censored. No \"unobserved\" last clutch considered."
@@ -678,14 +678,14 @@ compute_reproduction_intervals <- function(lifelihoodData, verbose = TRUE) {
   }
   newdata <- newdata |>
     mutate(
-      death_end_censored = if_else(
+      mortality_end_censored = if_else(
         id_censored,
         NA,
-        !!as.symbol(death_end_col)
+        !!as.symbol(mortality_end_col)
       )
     )
-  diff_death <- (newdata[, death_start_col] +
-    newdata[, "death_end_censored"]) /
+  diff_death <- (newdata[, mortality_start_col] +
+    newdata[, "mortality_end_censored"]) /
     2
 
   ## Add 2 columns for unobserved clutches before death

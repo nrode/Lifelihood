@@ -25,10 +25,10 @@
 #' list the first date, second date, and clutch size, in that order. For
 #' example, if the observation with the most clutches has 10, the vector must
 #' contain 10 x 3 = 30 elements.
-#' @param death_start Optional column name containing the first date of
+#' @param mortality_start Optional column name containing the first date of
 #' the interval in which the death was determined. Required when fitting
 #' mortality or reproduction.
-#' @param death_end Optional column name containing the second date of
+#' @param mortality_end Optional column name containing the second date of
 #' the interval in which the death was determined. Required when fitting
 #' mortality or reproduction.
 #' @param dist Data frame with one or more columns selected from `mortality`,
@@ -68,8 +68,8 @@ as_lifelihoodData <- function(
   maturity_start = NULL,
   maturity_end = NULL,
   clutchs = NULL,
-  death_start = NULL,
-  death_end = NULL,
+  mortality_start = NULL,
+  mortality_end = NULL,
   dist,
   covariates,
   block = NULL,
@@ -87,7 +87,7 @@ as_lifelihoodData <- function(
   }
 
   event_columns <- list(
-    mortality = c(death_start, death_end),
+    mortality = c(mortality_start, mortality_end),
     maturity = c(maturity_start, maturity_end),
     reproduction = clutchs
   )
@@ -183,8 +183,8 @@ as_lifelihoodData <- function(
     maturity_start = maturity_start,
     maturity_end = maturity_end,
     clutchs = clutchs,
-    death_start = death_start,
-    death_end = death_end,
+    mortality_start = mortality_start,
+    mortality_end = mortality_end,
     dist = dist,
     covariates = covariates,
     block = block,

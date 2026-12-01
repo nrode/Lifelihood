@@ -29,8 +29,8 @@ df <- datadaphnia |>
     clutch_size_2
   ) |>
   mutate(
-    death_start = clutch_start_2,
-    death_end = clutch_end_2,
+    mortality_start = clutch_start_2,
+    mortality_end = clutch_end_2,
     clutch_start_2 = if_else(clutch_start_1 < 16, NA, clutch_start_2),
     clutch_end_2 = if_else(clutch_start_1 < 16, NA, clutch_end_2),
     clutch_size_2 = if_else(clutch_start_1 < 16, NA, clutch_size_2),
@@ -52,8 +52,8 @@ lifelihoodData <- as_lifelihoodData(
     "clutch_end_2",
     "clutch_size_2"
   ),
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
   covariates = c("par", "geno"),
   dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
 )

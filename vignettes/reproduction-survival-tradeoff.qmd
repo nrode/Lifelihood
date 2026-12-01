@@ -38,7 +38,7 @@ df <- datapierrick |>
 
 df |>
   group_by(geno) |>
-  summarise(longevity = mean((death_start + death_end) / 2))
+  summarise(longevity = mean((mortality_start + mortality_end) / 2))
 
 clutchs <- generate_clutch_vector(28)
 
@@ -47,11 +47,11 @@ lifelihoodData <- as_lifelihoodData(
   sex = "sex",
   sex_start = "sex_start",
   sex_end = "sex_end",
-  maturity_start = "mat_start",
-  maturity_end = "mat_end",
+  maturity_start = "maturity_start",
+  maturity_end = "maturity_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
   matclutch = FALSE,
   covariates = c("par", "geno"),
   dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
@@ -307,8 +307,8 @@ lifelihoodData <- as_lifelihoodData(
   maturity_start = "maturity_start",
   maturity_end = "maturity_end",
   clutchs = clutchs,
-  death_start = "mortality_start",
-  death_end = "mortality_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
   matclutch = FALSE,
   covariates = c("geno"),
   dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")

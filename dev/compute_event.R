@@ -1,4 +1,5 @@
 devtools::load_all()
+library(dplyr)
 
 df <- datadaphnia |>
   as_tibble() |>
@@ -7,16 +8,6 @@ df <- datadaphnia |>
     geno = as.factor(geno),
     spore = as.factor(spore)
   )
-
-df_male <- df_female |>
-  mutate(
-    sex = 1,
-    across(starts_with("clutch"), ~NA_real_),
-    death_end = death_end * 10,
-    death_start = death_start * 10
-  )
-#df <- rbind(df_female, df_male) |>
-#  mutate(block = c(rep(1, nrow(df_female)), rep(2, nrow(df_male))))
 
 # name of the columns of the clutchs into a single vector
 clutchs <- generate_clutch_vector(28)
@@ -28,8 +19,8 @@ dataLFH <- as_lifelihoodData(
   maturity_start = "mat_start",
   maturity_end = "mat_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "death_start",
+  mortality_end = "death_end",
   matclutch = FALSE,
   covariates = c("par", "geno"),
   dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")

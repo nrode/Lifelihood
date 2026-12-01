@@ -25,11 +25,11 @@ test_that("predictions work", {
     sex = "sex",
     sex_start = "sex_start",
     sex_end = "sex_end",
-    maturity_start = "mat_start",
-    maturity_end = "mat_end",
+    maturity_start = "maturity_start",
+    maturity_end = "maturity_end",
     clutchs = clutchs,
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     covariates = c("par", "spore"),
     dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
   )
@@ -95,8 +95,8 @@ test_that("Prediction with ratio expt death", {
     maturity_start = "mat_start",
     maturity_end = "mat_end",
     clutchs = clutchs,
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "death_start",
+    mortality_end = "death_end",
     covariates = c("par", "spore"),
     dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
   )

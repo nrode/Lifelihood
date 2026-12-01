@@ -30,8 +30,8 @@ lifelihoodData <- as_lifelihoodData(
   maturity_start = "mat_start",
   maturity_end = "mat_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "death_start",
+  mortality_end = "death_end",
   covariates = "Group",
   dist = data.frame(mortality = "wei", maturity = "lgn", reproduction = "lgn")
 )
@@ -138,8 +138,8 @@ lifelihoodData <- as_lifelihoodData(
   maturity_start = "maturity_start",
   maturity_end = "maturity_end",
   clutchs = clutchs,
-  death_start = "mortality_start",
-  death_end = "mortality_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
   covariates = "group",
   dist = data.frame(mortality = "exp", maturity = "exp", reproduction = "exp")
 )

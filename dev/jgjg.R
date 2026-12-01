@@ -3,6 +3,7 @@ library(tidyverse)
 
 df_female <- datadaphnia |>
   as_tibble() |>
+  rename(mortality_start = death_start, mortality_end = death_end) |>
   mutate(
     par = as.factor(par),
     geno = as.factor(geno),
@@ -13,8 +14,8 @@ df_male <- df_female |>
   mutate(
     sex = 1,
     across(starts_with("clutch"), ~NA_real_),
-    death_end = death_end * 10,
-    death_start = death_start * 10
+    mortality_end = mortality_end * 10,
+    mortality_start = mortality_start * 10
   )
 df <- rbind(df_female, df_male) |>
   mutate(block = c(rep(1, nrow(df_female)), rep(2, nrow(df_male))))
@@ -32,8 +33,8 @@ lifelihoodData <- as_lifelihoodData(
   maturity_end = "mat_end",
   block = "block",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
   covariates = c("par", "spore"),
   dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
 )

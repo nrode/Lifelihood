@@ -11,6 +11,7 @@ lifelihood_fit(
   param_bounds_df = NULL,
   group_by_group = FALSE,
   MCMC = 0,
+  prob = c(0.025, 0.975),
   interval = 25,
   se.fit = FALSE,
   saveprobevent = 0,
@@ -48,7 +49,9 @@ models. If \code{NULL}, each model uses its own distribution-specific defaults.}
 
 \item{group_by_group}{Boolean option to fit the full factorial model with all the interactions between each of the factors}
 
-\item{MCMC}{Perform MCMC sampling of the parameters after convergence to estimate their 95\% confidence intervals.}
+\item{MCMC}{Perform MCMC sampling of the parameters after convergence to estimate their confidence intervals.}
+
+\item{prob}{Numeric vector of length two with the lower and upper probabilities used to compute the MCMC confidence interval of each parameter. Only used when \code{MCMC > 0}. Default is \code{c(0.025, 0.975)}, i.e. a 95\% confidence interval.}
 
 \item{interval}{TBD - Check the actual meaning}
 

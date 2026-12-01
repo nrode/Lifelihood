@@ -49,8 +49,8 @@ dataLFH <- as_lifelihoodData(
   maturity_start = "mat_start",
   maturity_end = "mat_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "death_start",
+  mortality_end = "death_end",
   covariates = c("geno", "type"),
   matclutch = FALSE,
   dist = data.frame(mortality = "gam", maturity = "lgn", reproduction = "wei")

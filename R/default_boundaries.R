@@ -43,8 +43,8 @@
 #'   maturity_start = "mat_start",
 #'   maturity_end = "mat_end",
 #'   clutchs = clutchs,
-#'   death_start = "death_start",
-#'   death_end = "death_end",
+#'   mortality_start = "death_start",
+#'   mortality_end = "death_end",
 #'   covariates = c("geno", "type"),
 #'   matclutch = FALSE,
 #'   dist = data.frame(mortality = "gam", maturity = "lgn", reproduction = "wei")
@@ -77,7 +77,7 @@ default_bounds_df <- function(lifelihoodData) {
   }
 
   df <- lifelihoodData$df
-  death_end <- lifelihoodData$death_end
+  mortality_end <- lifelihoodData$mortality_end
   maturity_end <- lifelihoodData$maturity_end
   clutchs <- lifelihoodData$clutchs
   dist <- lifelihoodData$dist
@@ -96,7 +96,7 @@ default_bounds_df <- function(lifelihoodData) {
     }
     max(df[df[[column]] < right_censoring_date, column], na.rm = TRUE) * 2
   }
-  max_death <- max_event_time(death_end)
+  max_death <- max_event_time(mortality_end)
   max_maturity <- max_event_time(maturity_end)
 
   models_bounds <- data.frame(

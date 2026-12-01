@@ -131,12 +131,13 @@ get_hessian <- function(lines) {
     return(NULL)
   }
 
-  end_idx <- which(trimws(lines) == "Parameter_Range_Table")
+  end_idx <- which(trimws(lines) %in% c("MCMCsamples", "Parameter_Range_Table"))
+  end_idx <- end_idx[end_idx > start_idx]
   if (length(end_idx) == 0) {
-    stop("No 'Parameter_Range_Table' section found")
+    stop("No section found after the inverse Hessian matrix.")
   }
 
-  hessian_lines <- lines[(start_idx + 1):(end_idx - 1)]
+  hessian_lines <- lines[seq.int(start_idx + 1, end_idx[1] - 1)]
   hessian_lines <- trimws(hessian_lines)
   hessian_lines <- hessian_lines[hessian_lines != ""] # remove empty lines
 

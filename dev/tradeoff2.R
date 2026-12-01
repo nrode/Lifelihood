@@ -18,8 +18,8 @@ lifelihoodData <- as_lifelihoodData(
   maturity_start = "mat_start",
   maturity_end = "mat_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "death_start",
+  mortality_end = "death_end",
   covariates = c("Temp", "Bip"),
   dist = data.frame(mortality = "wei", maturity = "wei", reproduction = "wei")
 )
@@ -53,13 +53,13 @@ lifelihoodData <- as_lifelihoodData(
   df = simul_with_tradeoff,
   matclutch = FALSE,
   sex = "sex",
-  sex_start = "death_start",
-  sex_end = "death_end",
+  sex_start = "mortality_start",
+  sex_end = "mortality_end",
   maturity_start = "maturity_start",
   maturity_end = "maturity_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
   covariates = c("Temp", "Bip"),
   dist = data.frame(mortality = "wei", maturity = "wei", reproduction = "wei")
 )
@@ -95,8 +95,8 @@ lifelihoodData <- as_lifelihoodData(
     "clutch_end_2",
     "clutch_size_2"
   ),
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "death_start",
+  mortality_end = "death_end",
   covariates = c("Temp", "Bip"),
   dist = data.frame(mortality = "wei", maturity = "wei", reproduction = "wei")
 )

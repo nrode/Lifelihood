@@ -14,8 +14,8 @@ format_dataframe_to_txt(
   matclutch,
   matclutch_size,
   clutchs,
-  death_start,
-  death_end,
+  mortality_start,
+  mortality_end,
   covariates,
   dist,
   config,
@@ -50,10 +50,10 @@ clutch for the maturity event. Only used (and required) if
 
 \item{clutchs}{Vector containing the names of the clutch columns.}
 
-\item{death_start}{Column name containing the first date of the
+\item{mortality_start}{Column name containing the first date of the
 interval in which the death was determined.}
 
-\item{death_end}{Column name containing the second date of the
+\item{mortality_end}{Column name containing the second date of the
 interval in which the death was determined.}
 
 \item{covariates}{Vector containing the names of the covariates.}

@@ -18,8 +18,8 @@ lifelihoodData <- as_lifelihoodData(
   matclutch = TRUE,
   matclutch_size = "mat",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "death_start",
+  mortality_end = "death_end",
   covariates = c("Temp", "Bip"),
   dist = data.frame(mortality = "wei", maturity = "wei", reproduction = "wei")
 )

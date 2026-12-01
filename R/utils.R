@@ -28,7 +28,9 @@ utils::globalVariables(c(
   "maturity_end",
   "maturity_start",
   "mcmc_estimation",
+  "mcmc_lower",
   "mcmc_stderror",
+  "mcmc_upper",
   "mortality",
   "mortality_end",
   "mortality_start",
@@ -344,13 +346,13 @@ check_lifelihoodData <- function(object) {
 require_event_data <- function(object, event) {
   columns <- switch(
     event,
-    mortality = c(object$death_start, object$death_end),
+    mortality = c(object$mortality_start, object$mortality_end),
     maturity = c(object$maturity_start, object$maturity_end),
     reproduction = c(
       object$maturity_start,
       object$maturity_end,
-      object$death_start,
-      object$death_end,
+      object$mortality_start,
+      object$mortality_end,
       object$clutchs
     ),
     stop("Unknown event: ", event, call. = FALSE)
@@ -426,4 +428,36 @@ generate_clutch_vector <- function(N) {
     rep(1:N, each = 3),
     sep = "_"
   ))
+}
+
+
+#' @title Validate the probabilities of a confidence interval
+#'
+#' @description
+#' Ensures that `prob` is a numeric vector of length two with strictly
+#' increasing values in `[0, 1]`.
+#'
+#' @keywords internal
+#'
+#' @param prob Numeric vector of length two with the lower and upper
+#' probabilities of the confidence interval.
+#'
+#' @return The validated `prob` vector.
+validate_prob <- function(prob) {
+  if (!is.numeric(prob) || length(prob) != 2L || anyNA(prob)) {
+    stop(
+      "`prob` must be a numeric vector of length 2 without missing values.",
+      call. = FALSE
+    )
+  }
+  if (any(prob < 0) || any(prob > 1)) {
+    stop("`prob` values must be between 0 and 1.", call. = FALSE)
+  }
+  if (prob[1] >= prob[2]) {
+    stop(
+      "The first element of `prob` must be smaller than the second one.",
+      call. = FALSE
+    )
+  }
+  prob
 }

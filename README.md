@@ -27,6 +27,7 @@ Each row specifies one model; the example below fits a single model.
 
 ```r
 library(lifelihood)
+library(dplyr)
 
 df <- datadaphnia |>
   as_tibble() |>
@@ -47,17 +48,17 @@ dataLFH <- as_lifelihoodData(
   maturity_start = "mat_start",
   maturity_end = "mat_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
-  covariates = c("geno", "type"),
+  mortality_start = "death_start",
+  mortality_end = "death_end",
+  covariates = c("geno", "par"),
   dist = data.frame(mortality = "gam", maturity = "lgn", reproduction = "wei")
 )
 
 results <- lifelihood(
   lifelihoodData = dataLFH,
   config = list(
-    mortality = list(expt_death = "geno + type", survival_param2 = 1),
-    maturity = list(expt_maturity = "geno + type", maturity_param2 = 1),
+    mortality = list(expt_death = "geno + par", survival_param2 = 1),
+    maturity = list(expt_maturity = "geno + par", maturity_param2 = 1),
     reproduction = list(expt_reproduction = "geno", reproduction_param2 = 1)
   ),
   seeds = c(1, 2, 3, 4)

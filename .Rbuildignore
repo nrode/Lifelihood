@@ -29,7 +29,6 @@ dev.R
 ^\.github$
 ^doc$
 ^Meta$
-^BinaryFiles
 ^Dockerfile
 ^Makefile
 ^AGENTS[.]md$

@@ -12,8 +12,8 @@ format_row(
   maturity_start,
   maturity_end,
   clutchs,
-  death_start,
-  death_end,
+  mortality_start,
+  mortality_end,
   covariates,
   matclutch = FALSE,
   matclutch_size = NULL
@@ -39,10 +39,10 @@ the interval in which the maturity was determined.}
 
 \item{clutchs}{Vector containing the names of the clutch columns.}
 
-\item{death_start}{Column name containing the first date of the
+\item{mortality_start}{Column name containing the first date of the
 interval in which the death was determined.}
 
-\item{death_end}{Column name containing the second date of the
+\item{mortality_end}{Column name containing the second date of the
 interval in which the death was determined.}
 
 \item{covariates}{Vector containing the names of the covariates.}

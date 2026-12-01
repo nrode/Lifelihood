@@ -19,8 +19,8 @@ make_lifelihood_data <- function() {
     maturity_start = "mat_start",
     maturity_end = "mat_end",
     clutchs = generate_clutch_vector(28),
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "death_start",
+    mortality_end = "death_end",
     matclutch = FALSE,
     covariates = c("par", "spore"),
     dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")

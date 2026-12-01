@@ -9,7 +9,8 @@ read_output_from_file(
   covariates = NULL,
   config = NULL,
   MCMC,
-  path_config = NULL
+  path_config = NULL,
+  prob = c(0.025, 0.975)
 )
 }
 \arguments{
@@ -20,9 +21,14 @@ read_output_from_file(
 \item{config}{A complete configuration list.}
 
 \item{MCMC}{Perform MCMC sampling of the parameter after
-convergence to estimate their 95\% confidence interval.}
+convergence to estimate their confidence interval.}
 
 \item{path_config}{Deprecated alias for \code{config}.}
+
+\item{prob}{Numeric vector of length two with the lower and upper
+probabilities used to compute the MCMC confidence interval of each
+parameter. Only used when \code{MCMC > 0}. Default is \code{c(0.025, 0.975)},
+i.e. a 95\% confidence interval.}
 }
 \value{
 An object of class \code{lifelihoodResults} with all results

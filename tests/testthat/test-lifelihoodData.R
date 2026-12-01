@@ -15,11 +15,11 @@ test_that("as_lifelihoodData works", {
     sex = "sex",
     sex_start = "sex_start",
     sex_end = "sex_end",
-    maturity_start = "mat_start",
-    maturity_end = "mat_end",
+    maturity_start = "maturity_start",
+    maturity_end = "maturity_end",
     clutchs = clutchs,
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     covariates = c("par", "spore"),
     dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "exp")
   )
@@ -28,11 +28,11 @@ test_that("as_lifelihoodData works", {
   expect_true(lifelihoodData$sex == "sex")
   expect_true(lifelihoodData$sex_start == "sex_start")
   expect_true(lifelihoodData$sex_end == "sex_end")
-  expect_true(lifelihoodData$maturity_start == "mat_start")
-  expect_true(lifelihoodData$maturity_end == "mat_end")
+  expect_true(lifelihoodData$maturity_start == "maturity_start")
+  expect_true(lifelihoodData$maturity_end == "maturity_end")
   expect_true(all(lifelihoodData$clutchs == clutchs))
-  expect_true(lifelihoodData$death_start == "death_start")
-  expect_true(lifelihoodData$death_end == "death_end")
+  expect_true(lifelihoodData$mortality_start == "mortality_start")
+  expect_true(lifelihoodData$mortality_end == "mortality_end")
   expect_identical(
     lifelihoodData$dist,
     data.frame(mortality = "wei", maturity = "gam", reproduction = "exp")
@@ -101,8 +101,8 @@ test_that("distribution data frames may select a subset of events", {
 
 test_that("event columns are required only for fitted events and dependencies", {
   df <- data.frame(
-    death_start = 1,
-    death_end = 2,
+    mortality_start = 1,
+    mortality_end = 2,
     clutch_start = 1,
     clutch_end = 2,
     clutch_size = 1
@@ -122,8 +122,8 @@ test_that("event columns are required only for fitted events and dependencies", 
       common,
       list(
         dist = data.frame(mortality = "wei"),
-        death_start = "death_start",
-        death_end = "death_end"
+        mortality_start = "mortality_start",
+        mortality_end = "mortality_end"
       )
     )
   )
@@ -153,8 +153,8 @@ test_that("event columns are required only for fitted events and dependencies", 
           dist = data.frame(reproduction = "wei"),
           maturity_start = "maturity_start",
           maturity_end = "maturity_end",
-          death_start = "death_start",
-          death_end = "death_end",
+          mortality_start = "mortality_start",
+          mortality_end = "mortality_end",
           clutchs = c("clutch_start", "clutch_end", "clutch_size")
         )
       )
@@ -169,8 +169,8 @@ test_that("as_lifelihoodData validates matclutch_size", {
     matclutch_size = 2,
     maturity_start = 1,
     maturity_end = 1,
-    death_start = 1,
-    death_end = 1
+    mortality_start = 1,
+    mortality_end = 1
   )
   args <- list(
     df = df,
@@ -180,8 +180,8 @@ test_that("as_lifelihoodData validates matclutch_size", {
     maturity_start = "maturity_start",
     maturity_end = "maturity_end",
     clutchs = character(),
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     dist = data.frame(mortality = "wei", maturity = "gam"),
     covariates = character()
   )
@@ -228,8 +228,8 @@ test_that("matclutch is retained when reproduction requires maturity", {
     sex_end = 1,
     maturity_start = 2,
     maturity_end = 2,
-    death_start = 3,
-    death_end = 3,
+    mortality_start = 3,
+    mortality_end = 3,
     clutch_start = 2,
     clutch_end = 2,
     clutch_size = 1
@@ -241,8 +241,8 @@ test_that("matclutch is retained when reproduction requires maturity", {
     sex_end = "sex_end",
     maturity_start = "maturity_start",
     maturity_end = "maturity_end",
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     clutchs = c("clutch_start", "clutch_end", "clutch_size"),
     matclutch = TRUE,
     matclutch_size = "clutch_size",
@@ -260,8 +260,8 @@ test_that("matclutch is retained when reproduction requires maturity", {
       sex_end = "sex_end",
       maturity_start = "maturity_start",
       maturity_end = "maturity_end",
-      death_start = "death_start",
-      death_end = "death_end",
+      mortality_start = "mortality_start",
+      mortality_end = "mortality_end",
       clutchs = c("clutch_start", "clutch_end", "clutch_size"),
       matclutch = TRUE,
       matclutch_size = NULL,
@@ -278,8 +278,8 @@ test_that("matclutch is retained when reproduction requires maturity", {
       sex = "sex",
       sex_start = "sex_start",
       sex_end = "sex_end",
-      death_start = "death_start",
-      death_end = "death_end",
+      mortality_start = "mortality_start",
+      mortality_end = "mortality_end",
       matclutch = TRUE,
       matclutch_size = "clutch_size",
       covariates = character(),
@@ -303,8 +303,8 @@ test_that("the intermediate file includes matclutch_size", {
     clutch_start = 5,
     clutch_end = 6,
     clutch_size = 7,
-    death_start = 8,
-    death_end = 9
+    mortality_start = 8,
+    mortality_end = 9
   )
   temp_dir <- tempfile("lifelihood-matclutch-")
   dir.create(temp_dir)
@@ -320,8 +320,8 @@ test_that("the intermediate file includes matclutch_size", {
     matclutch = TRUE,
     matclutch_size = "matclutch_size",
     clutchs = c("clutch_start", "clutch_end", "clutch_size"),
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     covariates = "par",
     dist = data.frame(
       mortality = "wei",
@@ -351,8 +351,8 @@ test_that("the intermediate file fills absent event slots", {
     sex = 1,
     sex_start = 0,
     sex_end = 1,
-    death_start = 8,
-    death_end = 9
+    mortality_start = 8,
+    mortality_end = 9
   )
   temp_dir <- tempfile("lifelihood-optional-events-")
   dir.create(temp_dir)
@@ -368,8 +368,8 @@ test_that("the intermediate file fills absent event slots", {
     matclutch = FALSE,
     matclutch_size = NULL,
     clutchs = NULL,
-    death_start = "death_start",
-    death_end = "death_end",
+    mortality_start = "mortality_start",
+    mortality_end = "mortality_end",
     covariates = character(),
     dist = data.frame(mortality = "wei"),
     config = validate_config_input(list()),

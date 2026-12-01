@@ -47,14 +47,15 @@ library(tidyverse)
 
 df_female <- datadaphnia |>
   as_tibble() |>
+  rename(mortality_start = death_start, mortality_end = death_end) |>
   mutate(par = as.factor(par), spore = as.factor(spore))
 
 df_male <- df_female |>
   mutate(
     sex = 1,
     across(starts_with("clutch"), ~NA_real_),
-    death_start = death_start * 10,
-    death_end = death_end * 10
+    mortality_start = mortality_start * 10,
+    mortality_end = mortality_end * 10
   )
 
 df <- bind_rows(df_female, df_male) |>
@@ -74,8 +75,8 @@ lifelihood_data <- as_lifelihoodData(
   maturity_start = "mat_start",
   maturity_end = "mat_end",
   clutchs = generate_clutch_vector(28),
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
   covariates = c("par", "spore"),
   block = "block",
   dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
@@ -104,7 +105,7 @@ for males because the male rows were constructed that way:
 
 ```{r}
 df |>
-  mutate(observed_death = (death_start + death_end) / 2) |>
+  mutate(observed_death = (mortality_start + mortality_end) / 2) |>
   summarise(
     mean_observed_death = mean(observed_death),
     .by = sex

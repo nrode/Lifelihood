@@ -23,7 +23,8 @@
 #' @param param_bounds_df Data frame with parameter boundaries, applied to all
 #'   models. If `NULL`, each model uses its own distribution-specific defaults.
 #' @param group_by_group Boolean option to fit the full factorial model with all the interactions between each of the factors
-#' @param MCMC Perform MCMC sampling of the parameters after convergence to estimate their 95% confidence intervals.
+#' @param MCMC Perform MCMC sampling of the parameters after convergence to estimate their confidence intervals.
+#' @param prob Numeric vector of length two with the lower and upper probabilities used to compute the MCMC confidence interval of each parameter. Only used when `MCMC > 0`. Default is `c(0.025, 0.975)`, i.e. a 95% confidence interval.
 #' @param interval TBD - Check the actual meaning
 #' @param se.fit If TRUE, Lifelihood computes the standard error of each parameter using the variance-covariance matrix (approximated by the inverse of the negative of the Hessian matrix).
 #' @param saveprobevent TBD - Check the actual meaning
@@ -79,9 +80,11 @@ lifelihood <- function(
   sub_interval = 0.3,
   raise_estimation_warning = TRUE,
   delete_temp_files = TRUE,
-  path_config = NULL
+  path_config = NULL,
+  prob = c(0.025, 0.975)
 ) {
   check_lifelihoodData(lifelihoodData)
+  prob <- validate_prob(prob)
 
   if (!is.null(path_config)) {
     if (!is.null(config)) {
@@ -139,14 +142,18 @@ lifelihood <- function(
         fit_seeds <- sample(1:10000, 4, replace = TRUE)
       }
 
-      temp_dir <- file.path(
-        here::here(),
-        paste0(
-          "lifelihood_",
-          paste(fit_seeds, collapse = "_"),
-          if (nrow(lifelihoodData$dist) > 1) paste0("_model_", j) else ""
+      temp_dir <- if (delete_temp_files) {
+        tempfile("lifelihood_")
+      } else {
+        file.path(
+          here::here(),
+          paste0(
+            "lifelihood_",
+            paste(fit_seeds, collapse = "_"),
+            if (nrow(lifelihoodData$dist) > 1) paste0("_model_", j) else ""
+          )
         )
-      )
+      }
 
       fit_args <- list(
         lifelihoodData = temp_lifelihoodData,
@@ -155,6 +162,7 @@ lifelihood <- function(
         param_bounds_df = param_bounds_df,
         group_by_group = group_by_group,
         MCMC = MCMC,
+        prob = prob,
         interval = interval,
         se.fit = se.fit,
         saveprobevent = saveprobevent,
@@ -239,6 +247,7 @@ lifelihood_fit <- function(
   param_bounds_df = NULL,
   group_by_group = FALSE,
   MCMC = 0,
+  prob = c(0.025, 0.975),
   interval = 25,
   se.fit = FALSE,
   saveprobevent = 0,
@@ -272,6 +281,9 @@ lifelihood_fit <- function(
     )
   }
   dir.create(temp_dir, showWarnings = FALSE)
+  if (delete_temp_files) {
+    on.exit(unlink(temp_dir, recursive = TRUE), add = TRUE)
+  }
 
   if (is.null(param_bounds_df)) {
     param_bounds_df <- default_bounds_df(lifelihoodData)
@@ -323,8 +335,8 @@ lifelihood_fit <- function(
     maturity_start = lifelihoodData$maturity_start,
     maturity_end = lifelihoodData$maturity_end,
     clutchs = lifelihoodData$clutchs,
-    death_start = lifelihoodData$death_start,
-    death_end = lifelihoodData$death_end,
+    mortality_start = lifelihoodData$mortality_start,
+    mortality_end = lifelihoodData$mortality_end,
     covariates = lifelihoodData$covariates,
     matclutch = lifelihoodData$matclutch,
     matclutch_size = lifelihoodData$matclutch_size,
@@ -403,7 +415,8 @@ lifelihood_fit <- function(
     output_path,
     covariates = lifelihoodData$covariates,
     config = config,
-    MCMC = MCMC
+    MCMC = MCMC,
+    prob = prob
   )
 
   results$MCMC <- MCMC
@@ -412,10 +425,6 @@ lifelihood_fit <- function(
   results$sample_size <- nrow(lifelihoodData$df)
   results$param_bounds_df <- param_bounds_df
   results$dist <- lifelihoodData$dist
-
-  if (delete_temp_files) {
-    unlink(temp_dir, recursive = TRUE)
-  }
 
   if (raise_estimation_warning) {
     check_estimation(results)
@@ -523,7 +532,7 @@ vcov.lifelihoodResults <- function(object, ...) {
 #' @export
 mcmc <- function(object) {
   check_lifelihoodResults(object)
-  return(object$mcmc)
+  return(object$mcmc_sample)
 }
 
 #' @title Akaike Information Criterion

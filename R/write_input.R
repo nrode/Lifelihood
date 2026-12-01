@@ -24,9 +24,9 @@
 #' clutch for the maturity event. Only used (and required) if
 #' `matclutch` is `TRUE`.
 #' @param clutchs Vector containing the names of the clutch columns.
-#' @param death_start Column name containing the first date of the
+#' @param mortality_start Column name containing the first date of the
 #' interval in which the death was determined.
-#' @param death_end Column name containing the second date of the
+#' @param mortality_end Column name containing the second date of the
 #' interval in which the death was determined.
 #' @param covariates Vector containing the names of the covariates.
 #' @param dist One-row data frame with selected event columns from `mortality`,
@@ -48,8 +48,8 @@ format_dataframe_to_txt <- function(
   matclutch,
   matclutch_size,
   clutchs,
-  death_start,
-  death_end,
+  mortality_start,
+  mortality_end,
   covariates,
   dist,
   config,
@@ -59,8 +59,8 @@ format_dataframe_to_txt <- function(
   placeholders <- list(
     maturity_start = maturity_start,
     maturity_end = maturity_end,
-    death_start = death_start,
-    death_end = death_end
+    mortality_start = mortality_start,
+    mortality_end = mortality_end
   )
   missing_placeholders <- names(placeholders)[vapply(
     placeholders,
@@ -74,8 +74,8 @@ format_dataframe_to_txt <- function(
   }
   maturity_start <- placeholders[["maturity_start"]]
   maturity_end <- placeholders[["maturity_end"]]
-  death_start <- placeholders[["death_start"]]
-  death_end <- placeholders[["death_end"]]
+  mortality_start <- placeholders[["mortality_start"]]
+  mortality_end <- placeholders[["mortality_end"]]
 
   all_column_names <- c(
     sex,
@@ -84,8 +84,8 @@ format_dataframe_to_txt <- function(
     covariates,
     maturity_start,
     maturity_end,
-    death_start,
-    death_end,
+    mortality_start,
+    mortality_end,
     clutchs
   )
   if (isTRUE(matclutch)) {
@@ -128,8 +128,8 @@ format_dataframe_to_txt <- function(
         maturity_start,
         maturity_end,
         clutchs,
-        death_start,
-        death_end,
+        mortality_start,
+        mortality_end,
         covariates,
         matclutch = matclutch,
         matclutch_size = matclutch_size
@@ -169,11 +169,18 @@ format_dataframe_to_txt <- function(
     n_cat <- length(unique(df[[cov]]))
     n_cat_covariates <- c(n_cat_covariates, n_cat)
   }
+  covariate_header <- if (length(covariates) == 0L) {
+    "none"
+  } else {
+    c(
+      paste(covariates, collapse = " "),
+      paste(n_cat_covariates, collapse = " ")
+    )
+  }
   data_struct_info <- c(
     "*******data struct****",
     paste("matclutch", matclutch),
-    paste(covariates, collapse = " "),
-    paste(n_cat_covariates, collapse = " ")
+    covariate_header
   )
   formatted_rows <- c(data_struct_info, formatted_rows)
 
@@ -204,9 +211,9 @@ format_dataframe_to_txt <- function(
 #' @param maturity_end Column name containing the second date of
 #' the interval in which the maturity was determined.
 #' @param clutchs Vector containing the names of the clutch columns.
-#' @param death_start Column name containing the first date of the
+#' @param mortality_start Column name containing the first date of the
 #' interval in which the death was determined.
-#' @param death_end Column name containing the second date of the
+#' @param mortality_end Column name containing the second date of the
 #' interval in which the death was determined.
 #' @param covariates Vector containing the names of the covariates.
 #' @param matclutch Whether the maturity event is also a clutch event.
@@ -222,8 +229,8 @@ format_row <- function(
   maturity_start,
   maturity_end,
   clutchs,
-  death_start,
-  death_end,
+  mortality_start,
+  mortality_end,
   covariates,
   matclutch = FALSE,
   matclutch_size = NULL
@@ -269,13 +276,13 @@ format_row <- function(
   }
 
   # add the death events
-  death_start_value <- row[death_start]
-  death_end_value <- row[death_end]
+  mortality_start_value <- row[mortality_start]
+  mortality_end_value <- row[mortality_end]
   formatted_row <- paste(
     formatted_row,
     "mor",
-    death_start_value,
-    death_end_value
+    mortality_start_value,
+    mortality_end_value
   )
 
   formatted_row <- gsub("\\s+", " ", formatted_row)

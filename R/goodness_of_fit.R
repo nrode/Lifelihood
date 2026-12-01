@@ -111,8 +111,8 @@ goodness_of_fit <- function(
       maturity_start = lfh$maturity_start,
       maturity_end = lfh$maturity_end,
       clutchs = lfh$clutchs,
-      death_start = lfh$death_start,
-      death_end = lfh$death_end,
+      mortality_start = lfh$mortality_start,
+      mortality_end = lfh$mortality_end,
       dist = lfh$dist,
       covariates = lfh$covariates,
       block = lfh$block,
@@ -314,8 +314,8 @@ build_simulated_lifelihood_df <- function(simulated, lifelihoodData) {
       times = simulated$mortality,
       right_censoring_date = right_censoring_date
     )
-    df[[lifelihoodData$death_start]] <- mortality_intervals$start
-    df[[lifelihoodData$death_end]] <- mortality_intervals$end
+    df[[lifelihoodData$mortality_start]] <- mortality_intervals$start
+    df[[lifelihoodData$mortality_end]] <- mortality_intervals$end
   }
 
   if (length(lifelihoodData$clutchs) %% 3 != 0) {
