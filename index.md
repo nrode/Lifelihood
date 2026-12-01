@@ -29,10 +29,11 @@ single model.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`lifelihood`](https://nrode.github.io/Lifelihood/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`)`\
 \
 `df`` ``<-`` ``datadaphnia`` ``|>`\
-`  ``as_tibble``(``)`` ``|>`\
-`  ``mutate``(`\
+`  `[`as_tibble`](https://tibble.tidyverse.org/reference/as_tibble.html)`(``)`` ``|>`\
+`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
 `    par ``=`` `[`as.factor`](https://rdrr.io/r/base/factor.html)`(``par``)``,`\
 `    geno ``=`` `[`as.factor`](https://rdrr.io/r/base/factor.html)`(``geno``)``,`\
 `    spore ``=`` `[`as.factor`](https://rdrr.io/r/base/factor.html)`(``spore``)`\
@@ -49,17 +50,17 @@ single model.
 `  maturity_start ``=`` ``"mat_start"``,`\
 `  maturity_end ``=`` ``"mat_end"``,`\
 `  clutchs ``=`` ``clutchs``,`\
-`  death_start ``=`` ``"death_start"``,`\
-`  death_end ``=`` ``"death_end"``,`\
-`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"geno"``, ``"type"``)``,`\
+`  mortality_start ``=`` ``"death_start"``,`\
+`  mortality_end ``=`` ``"death_end"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"geno"``, ``"par"``)``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"gam"``, maturity ``=`` ``"lgn"``, reproduction ``=`` ``"wei"``)`\
 `)`\
 \
 `results`` ``<-`` `[`lifelihood`](https://nrode.github.io/Lifelihood/reference/lifelihood.md)`(`\
 `  lifelihoodData ``=`` ``dataLFH``,`\
 `  config ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`    mortality ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``expt_death ``=`` ``"geno + type"``, survival_param2 ``=`` ``1``)``,`\
-`    maturity ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``expt_maturity ``=`` ``"geno + type"``, maturity_param2 ``=`` ``1``)``,`\
+`    mortality ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``expt_death ``=`` ``"geno + par"``, survival_param2 ``=`` ``1``)``,`\
+`    maturity ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``expt_maturity ``=`` ``"geno + par"``, maturity_param2 ``=`` ``1``)``,`\
 `    reproduction ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``expt_reproduction ``=`` ``"geno"``, reproduction_param2 ``=`` ``1``)`\
 `  ``)``,`\
 `  seeds ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``, ``3``, ``4``)`\

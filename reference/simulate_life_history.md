@@ -17,10 +17,10 @@ three models are available.
 ``` r
 simulate_life_history(
   object,
+  seed = NULL,
   event = c("all", "mortality", "reproduction", "maturity"),
   newdata = NULL,
   visits = NULL,
-  seed = NULL,
   remove_exact_clutch_dates = TRUE
 )
 ```
@@ -33,6 +33,11 @@ simulate_life_history(
   [`lifelihood()`](https://nrode.github.io/Lifelihood/reference/lifelihood.md)
   or
   [`create_simulation_input()`](https://nrode.github.io/Lifelihood/reference/create_simulation_input.md).
+
+- seed:
+
+  Optional integer. If provided, sets the random seed for
+  reproducibility.
 
 - event:
 
@@ -60,11 +65,6 @@ simulate_life_history(
   [`get_visits()`](https://nrode.github.io/Lifelihood/reference/get_visits.md)
   to derive visit data from the fitted data, or pass a custom visit data
   frame.
-
-- seed:
-
-  Optional integer. If provided, sets the random seed for
-  reproducibility.
 
 - remove_exact_clutch_dates:
 

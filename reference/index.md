@@ -47,6 +47,8 @@
   : Likelihood
 - [`mcmc()`](https://nrode.github.io/Lifelihood/reference/mcmc.md) :
   MCMC
+- [`parallel_simulation()`](https://nrode.github.io/Lifelihood/reference/parallel_simulation.md)
+  : Assess estimation quality by simulation
 - [`plot(`*`<lifelihoodGOF>`*`)`](https://nrode.github.io/Lifelihood/reference/plot.lifelihoodGOF.md)
   : Plot goodness-of-fit histogram
 - [`prediction()`](https://nrode.github.io/Lifelihood/reference/prediction.md)

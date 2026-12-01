@@ -18,8 +18,8 @@ as_lifelihoodData(
   maturity_start = NULL,
   maturity_end = NULL,
   clutchs = NULL,
-  death_start = NULL,
-  death_end = NULL,
+  mortality_start = NULL,
+  mortality_end = NULL,
   dist,
   covariates,
   block = NULL,
@@ -71,13 +71,13 @@ as_lifelihoodData(
   if the observation with the most clutches has 10, the vector must
   contain 10 x 3 = 30 elements.
 
-- death_start:
+- mortality_start:
 
   Optional column name containing the first date of the interval in
   which the death was determined. Required when fitting mortality or
   reproduction.
 
-- death_end:
+- mortality_end:
 
   Optional column name containing the second date of the interval in
   which the death was determined. Required when fitting mortality or

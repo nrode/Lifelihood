@@ -12,7 +12,8 @@ read_output_from_file(
   covariates = NULL,
   config = NULL,
   MCMC,
-  path_config = NULL
+  path_config = NULL,
+  prob = c(0.025, 0.975)
 )
 ```
 
@@ -33,11 +34,18 @@ read_output_from_file(
 - MCMC:
 
   Perform MCMC sampling of the parameter after convergence to estimate
-  their 95% confidence interval.
+  their confidence interval.
 
 - path_config:
 
   Deprecated alias for `config`.
+
+- prob:
+
+  Numeric vector of length two with the lower and upper probabilities
+  used to compute the MCMC confidence interval of each parameter. Only
+  used when `MCMC > 0`. Default is `c(0.025, 0.975)`, i.e. a 95%
+  confidence interval.
 
 ## Value
 

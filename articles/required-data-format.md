@@ -6,7 +6,7 @@
 `#> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──`\
 `#> ✔ dplyr     1.2.1     ✔ readr     2.2.0`\
 `#> ✔ forcats   1.0.1     ✔ stringr   1.6.0`\
-`#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1`\
+`#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1`\
 `#> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2`\
 `#> ✔ purrr     1.2.2     `\
 `#> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──`\
@@ -55,8 +55,8 @@ does not need, following the requirements above.
   observation with the most clutches has 10 clutches, the vector must
   contain 10 x 3 = 30 elements (three elements per clutch: first date,
   second date, and size).
-- `death_start` and `death_end`: Column names for the death interval.
-  Required when fitting mortality or reproduction.
+- `mortality_start` and `mortality_end`: Column names for the death
+  interval. Required when fitting mortality or reproduction.
 - `geno`: Column name of the first covariate to add to the input data
   file.
 
@@ -76,8 +76,8 @@ does not need, following the requirements above.
 `  clutch_start3 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``7``, ``NA``, ``NA``, ``6``, ``NA``, ``NA``, ``5``)``,`\
 `  clutch_end3 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``8``, ``NA``, ``NA``, ``7``, ``NA``, ``NA``, ``6``)``,`\
 `  clutch_size3 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``NA``, ``NA``, ``1``, ``NA``, ``NA``, ``2``)``,`\
-`  death_start ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``8``, ``11``, ``0``, ``11``, ``0``, ``7``, ``9``)``,`\
-`  death_end ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``12``, ``11``, ``1``, ``12``, ``1``, ``8``, ``10``)``,`\
+`  mortality_start ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``8``, ``11``, ``0``, ``11``, ``0``, ``7``, ``9``)``,`\
+`  mortality_end ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``12``, ``11``, ``1``, ``12``, ``1``, ``8``, ``10``)``,`\
 `  geno ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``3``, ``1``, ``0``, ``2``, ``0``, ``1``)`\
 `)`
 
@@ -97,13 +97,13 @@ does not need, following the requirements above.
 `#> 4            5             5           6            7             6           7`\
 `#> 5           NA            NA          NA           NA            NA          NA`\
 `#> 6            2             4           5           10            NA          NA`\
-`#>   clutch_size3 death_start death_end geno`\
-`#> 1            1           8        12    1`\
-`#> 2           NA          11        11    3`\
-`#> 3           NA           0         1    1`\
-`#> 4            1          11        12    0`\
-`#> 5           NA           0         1    2`\
-`#> 6           NA           7         8    0`
+`#>   clutch_size3 mortality_start mortality_end geno`\
+`#> 1            1               8            12    1`\
+`#> 2           NA              11            11    3`\
+`#> 3           NA               0             1    1`\
+`#> 4            1              11            12    0`\
+`#> 5           NA               0             1    2`\
+`#> 6           NA               7             8    0`
 
 As you can see, some observations were recorded at more time points,
 leading to `NULL` values.

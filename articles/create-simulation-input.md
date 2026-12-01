@@ -31,7 +31,7 @@ flowchart LR\
 `#> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──`\
 `#> ✔ dplyr     1.2.1     ✔ readr     2.2.0`\
 `#> ✔ forcats   1.0.1     ✔ stringr   1.6.0`\
-`#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1`\
+`#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1`\
 `#> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2`\
 `#> ✔ purrr     1.2.2     `\
 `#> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──`\
@@ -79,31 +79,13 @@ covariates each parameter uses. This example uses:
 
 \
 `simulation_config`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`  mortality ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`    expt_death ``=`` ``1``,`\
-`    survival_param2 ``=`` ``1``,`\
-`    ratio_expt_death ``=`` ``"not_fitted"``,`\
-`    prob_death ``=`` ``"not_fitted"``,`\
-`    sex_ratio ``=`` ``"not_fitted"`\
-`  ``)``,`\
-`  maturity ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`    expt_maturity ``=`` ``1``,`\
-`    maturity_param2 ``=`` ``1``,`\
-`    ratio_expt_maturity ``=`` ``"not_fitted"`\
-`  ``)``,`\
+`  mortality ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``expt_death ``=`` ``1``, survival_param2 ``=`` ``1``)``,`\
+`  maturity ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``expt_maturity ``=`` ``1``, maturity_param2 ``=`` ``1``)``,`\
 `  reproduction ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `    expt_reproduction ``=`` ``1``,`\
 `    reproduction_param2 ``=`` ``1``,`\
 `    n_offspring ``=`` ``1``,`\
-`    increase_death_hazard ``=`` ``1``,`\
-`    tof_decay ``=`` ``"not_fitted"``,`\
-`    increase_death_hazard_n_offspring ``=`` ``"not_fitted"``,`\
-`    lin_decrease_hazard ``=`` ``"not_fitted"``,`\
-`    quad_decrease_hazard ``=`` ``"not_fitted"``,`\
-`    lin_change_n_offspring ``=`` ``"not_fitted"``,`\
-`    quad_change_n_offspring ``=`` ``"not_fitted"``,`\
-`    tof_n_offspring ``=`` ``"not_fitted"``,`\
-`    fitness ``=`` ``"not_fitted"`\
+`    increase_death_hazard ``=`` ``1`\
 `  ``)`\
 `)`
 
@@ -273,8 +255,8 @@ and compare the refitted estimates with the values used for simulation.
 `  clutchs ``=`` ``clutchs``,`\
 `  ``` # `simulate_life_history()` names the mortality event `mortality_start` / ``\
 `  ``` # `mortality_end`, so point the death columns at those. ``\
-`  death_start ``=`` ``"mortality_start"``,`\
-`  death_end ``=`` ``"mortality_end"``,`\
+`  mortality_start ``=`` ``"mortality_start"``,`\
+`  mortality_end ``=`` ``"mortality_end"``,`\
 `  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"par"``, ``"spore"``)``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"wei"``, maturity ``=`` ``"wei"``, reproduction ``=`` ``"wei"``)``,`\
 `  matclutch ``=`` ``FALSE`\

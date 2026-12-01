@@ -8,7 +8,7 @@
 `#> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──`\
 `#> ✔ dplyr     1.2.1     ✔ readr     2.2.0`\
 `#> ✔ forcats   1.0.1     ✔ stringr   1.6.0`\
-`#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1`\
+`#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1`\
 `#> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2`\
 `#> ✔ purrr     1.2.2     `\
 `#> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──`\
@@ -34,11 +34,11 @@
 `  sex ``=`` ``"sex"``,`\
 `  sex_start ``=`` ``"sex_start"``,`\
 `  sex_end ``=`` ``"sex_end"``,`\
-`  maturity_start ``=`` ``"mat_start"``,`\
-`  maturity_end ``=`` ``"mat_end"``,`\
+`  maturity_start ``=`` ``"maturity_start"``,`\
+`  maturity_end ``=`` ``"maturity_end"``,`\
 `  clutchs ``=`` `[`generate_clutch_vector`](https://nrode.github.io/Lifelihood/reference/generate_clutch_vector.md)`(``28``)``,`\
-`  death_start ``=`` ``"death_start"``,`\
-`  death_end ``=`` ``"death_end"``,`\
+`  mortality_start ``=`` ``"mortality_start"``,`\
+`  mortality_end ``=`` ``"mortality_end"``,`\
 `  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"par"``, ``"spore"``)``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"wei"``, maturity ``=`` ``"gam"``, reproduction ``=`` ``"lgn"``)`\
 `)`\
@@ -75,9 +75,9 @@ following attributes:
 
 \
 `gof``$``original_loglik`\
-`#> [1] -6894.199`\
+`#> [1] -6771.543`\
 `gof``$``simulated_loglik`\
-`#> [1] -869.1113 -869.0363 -869.0215 -869.0326 -869.0758`\
+`#> [1] -838.9200 -838.8837 -838.8874 -838.8888 -838.8968`\
 `gof``$``n_success`\
 `#> [1] 5`\
 `gof``$``n_failed`\

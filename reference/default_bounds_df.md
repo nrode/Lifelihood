@@ -37,7 +37,7 @@ library(tidyverse)
 #> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 #> ✔ dplyr     1.2.1     ✔ readr     2.2.0
 #> ✔ forcats   1.0.1     ✔ stringr   1.6.0
-#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1
 #> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
 #> ✔ purrr     1.2.2     
 #> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
@@ -79,8 +79,8 @@ dataLFH <- as_lifelihoodData(
   maturity_start = "mat_start",
   maturity_end = "mat_end",
   clutchs = clutchs,
-  death_start = "death_start",
-  death_end = "death_end",
+  mortality_start = "death_start",
+  mortality_end = "death_end",
   covariates = c("geno", "type"),
   matclutch = FALSE,
   dist = data.frame(mortality = "gam", maturity = "lgn", reproduction = "wei")

@@ -17,7 +17,7 @@ If you haven’t checked these out yet, have a look at:
 `#> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──`\
 `#> ✔ dplyr     1.2.1     ✔ readr     2.2.0`\
 `#> ✔ forcats   1.0.1     ✔ stringr   1.6.0`\
-`#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1`\
+`#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1`\
 `#> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2`\
 `#> ✔ purrr     1.2.2     `\
 `#> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──`\
@@ -39,14 +39,14 @@ Load the dataset from a `.csv` file:
 \
 `df`` ``|>`` `[`head`](https://rdrr.io/r/utils/head.html)`(``)`\
 `#> # A tibble: 6 × 95`\
-`#>   par   geno  spore sex_start sex_end   sex mat_start mat_end   mat`\
-`#>   <fct> <fct> <fct>     <int>   <int> <int>     <int>   <int> <int>`\
-`#> 1 0     0     0            13    1000     0        12      13     6`\
-`#> 2 0     0     0            13    1000     0        12      13     3`\
-`#> 3 0     0     0            15    1000     0        14      15     1`\
-`#> 4 0     0     0            14    1000     0        13      14     6`\
-`#> 5 0     0     0            19    1000     0        18      19     2`\
-`#> 6 0     0     0            12    1000     0        11      12     1`\
+`#>   par   geno  spore sex_start sex_end   sex maturity_start maturity_end   mat`\
+`#>   <fct> <fct> <fct>     <int>   <int> <int>          <int>        <int> <int>`\
+`#> 1 0     0     0            13    1000     0             12           13     6`\
+`#> 2 0     0     0            13    1000     0             12           13     3`\
+`#> 3 0     0     0            15    1000     0             14           15     1`\
+`#> 4 0     0     0            14    1000     0             13           14     6`\
+`#> 5 0     0     0            19    1000     0             18           19     2`\
+`#> 6 0     0     0            12    1000     0             11           12     1`\
 `#> # ℹ 86 more variables: clutch_start_1 <int>, clutch_end_1 <int>,`\
 `#> #   clutch_size_1 <int>, clutch_start_2 <int>, clutch_end_2 <int>,`\
 `#> #   clutch_size_2 <int>, clutch_start_3 <int>, clutch_end_3 <int>,`\
@@ -94,11 +94,11 @@ This example fits all three events, so its `dist` includes all three:
 `  sex ``=`` ``"sex"``,`\
 `  sex_start ``=`` ``"sex_start"``,`\
 `  sex_end ``=`` ``"sex_end"``,`\
-`  maturity_start ``=`` ``"mat_start"``,`\
-`  maturity_end ``=`` ``"mat_end"``,`\
+`  maturity_start ``=`` ``"maturity_start"``,`\
+`  maturity_end ``=`` ``"maturity_end"``,`\
 `  clutchs ``=`` ``clutchs``,`\
-`  death_start ``=`` ``"death_start"``,`\
-`  death_end ``=`` ``"death_end"``,`\
+`  mortality_start ``=`` ``"mortality_start"``,`\
+`  mortality_end ``=`` ``"mortality_end"``,`\
 `  matclutch ``=`` ``FALSE``,`\
 `  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"par"``, ``"geno"``)``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"wei"``, maturity ``=`` ``"gam"``, reproduction ``=`` ``"lgn"``)`\
@@ -237,11 +237,11 @@ model:
 `  raise_estimation_warning ``=`` ``FALSE`\
 `)`\
 `#> Warning in lifelihood(lifelihoodData = data_multiple, config = config, n_fit =`\
-`#> 2, : Best and second-best likelihoods for model row 1 differ by 4.821 (> 0.1).`\
+`#> 2, : Best and second-best likelihoods for model row 1 differ by 11.275 (> 0.1).`\
 `#> Consider increasing n_fit (currently 2) to be sure of model convergence and`\
 `#> find the model with highest log-likelihood.`\
 `#> Warning in lifelihood(lifelihoodData = data_multiple, config = config, n_fit =`\
-`#> 2, : Best and second-best likelihoods for model row 2 differ by 0.736 (> 0.1).`\
+`#> 2, : Best and second-best likelihoods for model row 2 differ by 0.173 (> 0.1).`\
 `#> Consider increasing n_fit (currently 2) to be sure of model convergence and`\
 `#> find the model with highest log-likelihood.`\
 \
@@ -250,10 +250,10 @@ model:
 `#> # A tibble: 4 × 20`\
 `#>   fit          seeds dist_maturity dist_reproduction dist_mortality n_parameters`\
 `#>   <chr>        <chr> <chr>         <chr>             <chr>                 <int>`\
-`#> 1 lifelihood_… 1000… gam           lgn               wei                      10`\
-`#> 2 lifelihood_… 2924… gam           lgn               wei                      10`\
-`#> 3 lifelihood_… 8525… exp           exp               exp                       7`\
-`#> 4 lifelihood_… 4003… exp           exp               exp                       7`\
+`#> 1 lifelihood_… 8354… gam           lgn               wei                      10`\
+`#> 2 lifelihood_… 9898… gam           lgn               wei                      10`\
+`#> 3 lifelihood_… 2254… exp           exp               exp                       7`\
+`#> 4 lifelihood_… 6497… exp           exp               exp                       7`\
 `#> # ℹ 14 more variables: likelihood <dbl>, AIC <dbl>, AICc <dbl>, ΔAICc <dbl>,`\
 `#> #   int_expt_death <dbl>, eff_expt_death_par_1 <dbl>,`\
 `#> #   eff_expt_death_par_2 <dbl>, int_survival_param2 <dbl>,`\

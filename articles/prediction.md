@@ -33,14 +33,15 @@ which represents the male-to-female ratio in expected longevity.
 \
 `df_female`` ``<-`` ``datadaphnia`` ``|>`\
 `  `[`as_tibble`](https://tibble.tidyverse.org/reference/as_tibble.html)`(``)`` ``|>`\
+`  `[`rename`](https://dplyr.tidyverse.org/reference/rename.html)`(``mortality_start ``=`` ``death_start``, mortality_end ``=`` ``death_end``)`` ``|>`\
 `  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``par ``=`` `[`as.factor`](https://rdrr.io/r/base/factor.html)`(``par``)``, spore ``=`` `[`as.factor`](https://rdrr.io/r/base/factor.html)`(``spore``)``)`\
 \
 `df_male`` ``<-`` ``df_female`` ``|>`\
 `  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
 `    sex ``=`` ``1``,`\
 `    `[`across`](https://dplyr.tidyverse.org/reference/across.html)`(`[`starts_with`](https://tidyselect.r-lib.org/reference/starts_with.html)`(``"clutch"``)``, ``~``NA_real_``)``,`\
-`    death_start ``=`` ``death_start`` ``*`` ``10``,`\
-`    death_end ``=`` ``death_end`` ``*`` ``10`\
+`    mortality_start ``=`` ``mortality_start`` ``*`` ``10``,`\
+`    mortality_end ``=`` ``mortality_end`` ``*`` ``10`\
 `  ``)`\
 \
 `df`` ``<-`` `[`bind_rows`](https://dplyr.tidyverse.org/reference/bind_rows.html)`(``df_female``, ``df_male``)`` ``|>`\
@@ -60,8 +61,8 @@ which represents the male-to-female ratio in expected longevity.
 `  maturity_start ``=`` ``"mat_start"``,`\
 `  maturity_end ``=`` ``"mat_end"``,`\
 `  clutchs ``=`` `[`generate_clutch_vector`](https://nrode.github.io/Lifelihood/reference/generate_clutch_vector.md)`(``28``)``,`\
-`  death_start ``=`` ``"death_start"``,`\
-`  death_end ``=`` ``"death_end"``,`\
+`  mortality_start ``=`` ``"mortality_start"``,`\
+`  mortality_end ``=`` ``"mortality_end"``,`\
 `  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"par"``, ``"spore"``)``,`\
 `  block ``=`` ``"block"``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"wei"``, maturity ``=`` ``"gam"``, reproduction ``=`` ``"lgn"``)`\
@@ -89,7 +90,7 @@ larger for males because the male rows were constructed that way:
 
 \
 `df`` ``|>`\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``observed_death ``=`` ``(``death_start`` ``+`` ``death_end``)`` ``/`` ``2``)`` ``|>`\
+`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``observed_death ``=`` ``(``mortality_start`` ``+`` ``mortality_end``)`` ``/`` ``2``)`` ``|>`\
 `  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
 `    mean_observed_death ``=`` `[`mean`](https://rdrr.io/r/base/mean.html)`(``observed_death``)``,`\
 `    .by ``=`` ``sex`\

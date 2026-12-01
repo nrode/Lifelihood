@@ -51,8 +51,8 @@ individual life-history (time of maturity, reproductive events, death).
 `  maturity_start ``=`` ``"mat_start"``,`\
 `  maturity_end ``=`` ``"mat_end"``,`\
 `  clutchs ``=`` ``clutchs``,`\
-`  death_start ``=`` ``"death_start"``,`\
-`  death_end ``=`` ``"death_end"``,`\
+`  mortality_start ``=`` ``"death_start"``,`\
+`  mortality_end ``=`` ``"death_end"``,`\
 `  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"geno"``, ``"type"``)``,`\
 `  dist ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``mortality ``=`` ``"gam"``, maturity ``=`` ``"lgn"``, reproduction ``=`` ``"wei"``)`\
 `)`\

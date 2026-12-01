@@ -8,7 +8,7 @@
 `#> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──`\
 `#> ✔ dplyr     1.2.1     ✔ readr     2.2.0`\
 `#> ✔ forcats   1.0.1     ✔ stringr   1.6.0`\
-`#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1`\
+`#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1`\
 `#> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2`\
 `#> ✔ purrr     1.2.2     `\
 `#> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──`\
@@ -33,12 +33,12 @@
 `  sex ``=`` ``"sex"``,`\
 `  sex_start ``=`` ``"sex_start"``,`\
 `  sex_end ``=`` ``"sex_end"``,`\
-`  maturity_start ``=`` ``"mat_start"``,`\
-`  maturity_end ``=`` ``"mat_end"``,`\
+`  maturity_start ``=`` ``"maturity_start"``,`\
+`  maturity_end ``=`` ``"maturity_end"``,`\
 `  clutchs ``=`` ``clutchs``,`\
 `  block ``=`` ``"block"``,`\
-`  death_start ``=`` ``"death_start"``,`\
-`  death_end ``=`` ``"death_end"``,`\
+`  mortality_start ``=`` ``"mortality_start"``,`\
+`  mortality_end ``=`` ``"mortality_end"``,`\
 `  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"par"``, ``"spore"``)``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"wei"``, maturity ``=`` ``"gam"``, reproduction ``=`` ``"lgn"``)`\
 `)`\

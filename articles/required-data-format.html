@@ -8,9 +8,9 @@
 <title>Required data format • lifelihood</title>
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="required-data-format_files/libs/quarto-html/popper.min.js"></script><script src="required-data-format_files/libs/quarto-html/tippy.umd.min.js"></script><link href="required-data-format_files/libs/quarto-html/tippy.css" rel="stylesheet">
@@ -118,7 +118,7 @@
 <span><span class="co">#&gt; ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──</span></span>
 <span><span class="co">#&gt; ✔ dplyr     1.2.1     ✔ readr     2.2.0</span></span>
 <span><span class="co">#&gt; ✔ forcats   1.0.1     ✔ stringr   1.6.0</span></span>
-<span><span class="co">#&gt; ✔ ggplot2   4.0.3     ✔ tibble    3.3.1</span></span>
+<span><span class="co">#&gt; ✔ ggplot2   4.0.4     ✔ tibble    3.3.1</span></span>
 <span><span class="co">#&gt; ✔ lubridate 1.9.5     ✔ tidyr     1.3.2</span></span>
 <span><span class="co">#&gt; ✔ purrr     1.2.2     </span></span>
 <span><span class="co">#&gt; ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──</span></span>
@@ -147,7 +147,7 @@
 <li>
 <code>clutchs</code>: Vector containing the names of the clutch columns. Required when fitting reproduction. The order should be: first clutch first date, first clutch second date, first clutch size, second clutch first date, second clutch second date, second clutch size, and so on. If the observation with the most clutches has 10 clutches, the vector must contain 10 x 3 = 30 elements (three elements per clutch: first date, second date, and size).</li>
 <li>
-<code>death_start</code> and <code>death_end</code>: Column names for the death interval. Required when fitting mortality or reproduction.</li>
+<code>mortality_start</code> and <code>mortality_end</code>: Column names for the death interval. Required when fitting mortality or reproduction.</li>
 <li>
 <code>geno</code>: Column name of the first covariate to add to the input data file.</li>
 </ul>
@@ -168,8 +168,8 @@
 <span>  clutch_start3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="fl">6</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="fl">5</span><span class="op">)</span>,</span>
 <span>  clutch_end3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="fl">7</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="fl">6</span><span class="op">)</span>,</span>
 <span>  clutch_size3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="fl">1</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  death_start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">11</span>, <span class="fl">0</span>, <span class="fl">11</span>, <span class="fl">0</span>, <span class="fl">7</span>, <span class="fl">9</span><span class="op">)</span>,</span>
-<span>  death_end <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">11</span>, <span class="fl">1</span>, <span class="fl">12</span>, <span class="fl">1</span>, <span class="fl">8</span>, <span class="fl">10</span><span class="op">)</span>,</span>
+<span>  mortality_start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">11</span>, <span class="fl">0</span>, <span class="fl">11</span>, <span class="fl">0</span>, <span class="fl">7</span>, <span class="fl">9</span><span class="op">)</span>,</span>
+<span>  mortality_end <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">11</span>, <span class="fl">1</span>, <span class="fl">12</span>, <span class="fl">1</span>, <span class="fl">8</span>, <span class="fl">10</span><span class="op">)</span>,</span>
 <span>  geno <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -190,13 +190,13 @@
 <span><span class="co">#&gt; 4            5             5           6            7             6           7</span></span>
 <span><span class="co">#&gt; 5           NA            NA          NA           NA            NA          NA</span></span>
 <span><span class="co">#&gt; 6            2             4           5           10            NA          NA</span></span>
-<span><span class="co">#&gt;   clutch_size3 death_start death_end geno</span></span>
-<span><span class="co">#&gt; 1            1           8        12    1</span></span>
-<span><span class="co">#&gt; 2           NA          11        11    3</span></span>
-<span><span class="co">#&gt; 3           NA           0         1    1</span></span>
-<span><span class="co">#&gt; 4            1          11        12    0</span></span>
-<span><span class="co">#&gt; 5           NA           0         1    2</span></span>
-<span><span class="co">#&gt; 6           NA           7         8    0</span></span></code></pre></div>
+<span><span class="co">#&gt;   clutch_size3 mortality_start mortality_end geno</span></span>
+<span><span class="co">#&gt; 1            1               8            12    1</span></span>
+<span><span class="co">#&gt; 2           NA              11            11    3</span></span>
+<span><span class="co">#&gt; 3           NA               0             1    1</span></span>
+<span><span class="co">#&gt; 4            1              11            12    0</span></span>
+<span><span class="co">#&gt; 5           NA               0             1    2</span></span>
+<span><span class="co">#&gt; 6           NA               7             8    0</span></span></code></pre></div>
 </div>
 <p>As you can see, some observations were recorded at more time points, leading to <code>NULL</code> values.</p>
 <p><em>One</em> row of the dataset should represent the <strong>life history</strong> of <em>one</em> individual in the dataset.</p>

@@ -39,6 +39,7 @@
 <url><loc>https://nrode.github.io/Lifelihood/reference/check_lifelihoodResults.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/check_mcmc_consistency.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/coef.html</loc></url>
+<url><loc>https://nrode.github.io/Lifelihood/reference/compare_simulation_with_model.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/compute_fitted_event_rate.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/compute_max_longevity.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/compute_observed_event_rate.html</loc></url>
@@ -78,6 +79,7 @@
 <url><loc>https://nrode.github.io/Lifelihood/reference/map_parameter_name.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/mcmc.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/merge_group_results.html</loc></url>
+<url><loc>https://nrode.github.io/Lifelihood/reference/parallel_simulation.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/parse_output.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/plot.lifelihoodGOF.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/plot_event_rate.html</loc></url>
@@ -99,6 +101,7 @@
 <url><loc>https://nrode.github.io/Lifelihood/reference/uses_tradeoff_simulation.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/validate_group_by_group_config.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/validate_groupby_arg.html</loc></url>
+<url><loc>https://nrode.github.io/Lifelihood/reference/validate_prob.html</loc></url>
 <url><loc>https://nrode.github.io/Lifelihood/reference/vcov.lifelihoodResults.html</loc></url>
 </urlset>
 

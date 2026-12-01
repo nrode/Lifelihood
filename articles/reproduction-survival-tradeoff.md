@@ -10,7 +10,7 @@
 `#> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──`\
 `#> ✔ dplyr     1.2.1     ✔ readr     2.2.0`\
 `#> ✔ forcats   1.0.1     ✔ stringr   1.6.0`\
-`#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1`\
+`#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1`\
 `#> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2`\
 `#> ✔ purrr     1.2.2     `\
 `#> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──`\
@@ -29,7 +29,7 @@
 \
 `df`` ``|>`\
 `  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``geno``)`` ``|>`\
-`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(``longevity ``=`` `[`mean`](https://rdrr.io/r/base/mean.html)`(``(``death_start`` ``+`` ``death_end``)`` ``/`` ``2``)``)`\
+`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(``longevity ``=`` `[`mean`](https://rdrr.io/r/base/mean.html)`(``(``mortality_start`` ``+`` ``mortality_end``)`` ``/`` ``2``)``)`\
 `#> # A tibble: 4 × 2`\
 `#>   geno  longevity`\
 `#>   <fct>     <dbl>`\
@@ -45,11 +45,11 @@
 `  sex ``=`` ``"sex"``,`\
 `  sex_start ``=`` ``"sex_start"``,`\
 `  sex_end ``=`` ``"sex_end"``,`\
-`  maturity_start ``=`` ``"mat_start"``,`\
-`  maturity_end ``=`` ``"mat_end"``,`\
+`  maturity_start ``=`` ``"maturity_start"``,`\
+`  maturity_end ``=`` ``"maturity_end"``,`\
 `  clutchs ``=`` ``clutchs``,`\
-`  death_start ``=`` ``"death_start"``,`\
-`  death_end ``=`` ``"death_end"``,`\
+`  mortality_start ``=`` ``"mortality_start"``,`\
+`  mortality_end ``=`` ``"mortality_end"``,`\
 `  matclutch ``=`` ``FALSE``,`\
 `  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"par"``, ``"geno"``)``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"wei"``, maturity ``=`` ``"gam"``, reproduction ``=`` ``"lgn"``)`\
@@ -145,10 +145,10 @@
 `#> # A tibble: 4 × 2`\
 `#>   geno  longevity`\
 `#>   <fct>     <dbl>`\
-`#> 1 0          87.8`\
-`#> 2 1         105. `\
-`#> 3 2          81.5`\
-`#> 4 3         100.`
+`#> 1 0          91.9`\
+`#> 2 1         102. `\
+`#> 3 2          81.3`\
+`#> 4 3         105.`
 
 ### From scratch without tradeoffs
 
@@ -231,21 +231,21 @@
 `)`\
 `#> [1] "Maturity correspond to first clutch as arguement matclutch is true in the Lifehood object provided"`\
 `sim_data`\
-`#> # A tibble: 400 × 125`\
+`#> # A tibble: 400 × 110`\
 `#>    geno  block   sex sex_start sex_end mortality mortality_start mortality_end`\
 `#>    <fct> <dbl> <dbl>     <dbl>   <dbl>     <dbl>           <dbl>         <dbl>`\
-`#>  1 0         1     0       990    1000      84.2            84.1          84.2`\
-`#>  2 0         1     0       990    1000     107.            107.          107  `\
-`#>  3 0         1     0       990    1000      86.5            86.4          86.5`\
-`#>  4 0         1     0       990    1000     108.            108.          108. `\
-`#>  5 0         1     0       990    1000      93.9            93.8          93.9`\
-`#>  6 0         1     0       990    1000      76.1            76            76.1`\
-`#>  7 0         1     0       990    1000      86.1            86            86.1`\
-`#>  8 0         1     0       990    1000      22.7            22.7          22.8`\
-`#>  9 0         1     0       990    1000     104.            104.          104. `\
-`#> 10 0         1     0       990    1000      74.7            74.7          74.8`\
+`#>  1 0         1     0       990    1000      93.8            93.8          93.9`\
+`#>  2 0         1     0       990    1000     105.            105           105. `\
+`#>  3 0         1     0       990    1000     114.            114.          114. `\
+`#>  4 0         1     0       990    1000     106.            106.          106. `\
+`#>  5 0         1     0       990    1000     120.            120.          120  `\
+`#>  6 0         1     0       990    1000      71.7            71.6          71.7`\
+`#>  7 0         1     0       990    1000      27.8            27.8          27.9`\
+`#>  8 0         1     0       990    1000      98.3            98.2          98.3`\
+`#>  9 0         1     0       990    1000      88.0            87.9          88  `\
+`#> 10 0         1     0       990    1000      47.8            47.7          47.8`\
 `#> # ℹ 390 more rows`\
-`#> # ℹ 117 more variables: maturity <dbl>, maturity_start <dbl>,`\
+`#> # ℹ 102 more variables: maturity <dbl>, maturity_start <dbl>,`\
 `#> #   maturity_end <dbl>, first_clutch_size <int>, clutch_start_2 <dbl>,`\
 `#> #   clutch_end_2 <dbl>, clutch_size_2 <int>, clutch_start_3 <dbl>,`\
 `#> #   clutch_end_3 <dbl>, clutch_size_3 <int>, clutch_start_4 <dbl>,`\
@@ -259,10 +259,10 @@
 `#> # A tibble: 4 × 2`\
 `#>   geno  longevity`\
 `#>   <fct>     <dbl>`\
-`#> 1 0          85.9`\
-`#> 2 1         101. `\
-`#> 3 2          79.9`\
-`#> 4 3         101.`
+`#> 1 0          84.2`\
+`#> 2 1          99.0`\
+`#> 3 2          81.1`\
+`#> 4 3         104.`
 
 ### From scratch with tradeoffs
 
@@ -450,8 +450,8 @@
 `  maturity_start ``=`` ``"maturity_start"``,`\
 `  maturity_end ``=`` ``"maturity_end"``,`\
 `  clutchs ``=`` ``clutchs``,`\
-`  death_start ``=`` ``"mortality_start"``,`\
-`  death_end ``=`` ``"mortality_end"``,`\
+`  mortality_start ``=`` ``"mortality_start"``,`\
+`  mortality_end ``=`` ``"mortality_end"``,`\
 `  matclutch ``=`` ``FALSE``,`\
 `  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"geno"``)``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"wei"``, maturity ``=`` ``"gam"``, reproduction ``=`` ``"lgn"``)`\

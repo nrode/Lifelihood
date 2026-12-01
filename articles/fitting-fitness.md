@@ -7,7 +7,7 @@
 `#> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──`\
 `#> ✔ dplyr     1.2.1     ✔ readr     2.2.0`\
 `#> ✔ forcats   1.0.1     ✔ stringr   1.6.0`\
-`#> ✔ ggplot2   4.0.3     ✔ tibble    3.3.1`\
+`#> ✔ ggplot2   4.0.4     ✔ tibble    3.3.1`\
 `#> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2`\
 `#> ✔ purrr     1.2.2     `\
 `#> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──`\
@@ -28,8 +28,8 @@
 `  maturity_start ``=`` ``"mat_start"``,`\
 `  maturity_end ``=`` ``"mat_end"``,`\
 `  clutchs ``=`` ``clutchs``,`\
-`  death_start ``=`` ``"death_start"``,`\
-`  death_end ``=`` ``"death_end"``,`\
+`  mortality_start ``=`` ``"death_start"``,`\
+`  mortality_end ``=`` ``"death_end"``,`\
 `  covariates ``=`` ``"Group"``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"wei"``, maturity ``=`` ``"lgn"``, reproduction ``=`` ``"lgn"``)`\
 `)`\
@@ -71,24 +71,24 @@ We can then predict fitness and its confidence interval:
 `#> Sample size: 18 `\
 `#> `\
 `#> --- Model Fit ---`\
-`#> Log-likelihood:  -171.060`\
-`#> AIC:             356.1`\
-`#> BIC:             362.4`\
+`#> Log-likelihood:  -171.128`\
+`#> AIC:             356.3`\
+`#> BIC:             362.5`\
 `#> `\
 `#> --- Key Parameters ---`\
 `#> `\
 `#> Mortality:`\
-`#>   expt_death (Intercept)    -1.031 (0.000)`\
-`#>   survival_param2 (Intercept) -5.770 (0.000)`\
+`#>   expt_death (Intercept)    -0.951 (0.000)`\
+`#>   survival_param2 (Intercept) -5.778 (0.000)`\
 `#> `\
 `#> Maturity:`\
-`#>   expt_maturity (Intercept) -0.952 (0.000)`\
-`#>   maturity_param2 (Intercept) -3.556 (0.000)`\
+`#>   expt_maturity (Intercept) -0.958 (0.000)`\
+`#>   maturity_param2 (Intercept) -3.550 (0.000)`\
 `#> `\
 `#> Reproduction:`\
-`#>   expt_reproduction (Intercept) -3.896 (0.000)`\
-`#>   reproduction_param2 (Intercept) -8.172 (0.000)`\
-`#>   fitness (Intercept)       -3.568 (0.000)`\
+`#>   expt_reproduction (Intercept) -3.316 (0.000)`\
+`#>   reproduction_param2 (Intercept) -5.342 (0.000)`\
+`#>   fitness (Intercept)       -4.059 (0.000)`\
 `#> `\
 `#> --- Convergence ---`\
 `#> All parameters within bounds`\
@@ -96,9 +96,9 @@ We can then predict fitness and its confidence interval:
 `#> ======================`\
 \
 [`prediction`](https://nrode.github.io/Lifelihood/reference/prediction.md)`(``results``, ``"fitness"``, type ``=`` ``"response"``)`\
-`#>  [1] 27.42647 27.42647 27.42647 27.42647 27.42647 27.42647 27.42647 27.42647`\
-`#>  [9] 27.42647 27.42647 27.42647 27.42647 27.42647 27.42647 27.42647 27.42647`\
-`#> [17] 27.42647 27.42647`
+`#>  [1] 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956`\
+`#>  [9] 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956`\
+`#> [17] 16.96956 16.96956`
 
 ## Using simulated data
 
@@ -164,8 +164,8 @@ We can then predict fitness and its confidence interval:
 `  maturity_start ``=`` ``"maturity_start"``,`\
 `  maturity_end ``=`` ``"maturity_end"``,`\
 `  clutchs ``=`` ``clutchs``,`\
-`  death_start ``=`` ``"mortality_start"``,`\
-`  death_end ``=`` ``"mortality_end"``,`\
+`  mortality_start ``=`` ``"mortality_start"``,`\
+`  mortality_end ``=`` ``"mortality_end"``,`\
 `  covariates ``=`` ``"group"``,`\
 `  dist ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mortality ``=`` ``"exp"``, maturity ``=`` ``"exp"``, reproduction ``=`` ``"exp"``)`\
 `)`\
@@ -180,15 +180,15 @@ We can then predict fitness and its confidence interval:
 \
 [`default_bounds_df`](https://nrode.github.io/Lifelihood/reference/default_bounds_df.md)`(``lifelihoodData``)`\
 `#>                                param   min     max`\
-`#> 1                         expt_death 0.001   845.8`\
+`#> 1                         expt_death 0.001  1305.4`\
 `#> 2                    survival_param2  0.05    1000`\
 `#> 3                   ratio_expt_death  0.01     100`\
 `#> 4                         prob_death 1e-05 0.99999`\
 `#> 5                          sex_ratio 1e-05 0.99999`\
-`#> 6                      expt_maturity 0.001    78.6`\
+`#> 6                      expt_maturity 0.001    70.8`\
 `#> 7                    maturity_param2  0.05    1000`\
 `#> 8                ratio_expt_maturity  0.01     100`\
-`#> 9                  expt_reproduction 0.001   845.8`\
+`#> 9                  expt_reproduction 0.001  1305.4`\
 `#> 10               reproduction_param2  0.05    1000`\
 `#> 11                       n_offspring     1      50`\
 `#> 12             increase_death_hazard 1e-05      10`\
@@ -207,7 +207,7 @@ We can then predict fitness and its confidence interval:
 `  delete_temp_files ``=`` ``FALSE`\
 `)`\
 `#> Warning in lifelihood(lifelihoodData, config = config_fitness, n_fit = 10, :`\
-`#> Best and second-best likelihoods for model row 1 differ by 10.383 (> 0.1).`\
+`#> Best and second-best likelihoods for model row 1 differ by 4.976 (> 0.1).`\
 `#> Consider increasing n_fit (currently 10) to be sure of model convergence and`\
 `#> find the model with highest log-likelihood.`\
 \
@@ -218,21 +218,21 @@ We can then predict fitness and its confidence interval:
 `#> Sample size: 100 `\
 `#> `\
 `#> --- Model Fit ---`\
-`#> Log-likelihood:  -11300.031`\
-`#> AIC:             22608.1`\
-`#> BIC:             22618.5`\
+`#> Log-likelihood:  -15970.509`\
+`#> AIC:             31949.0`\
+`#> BIC:             31959.4`\
 `#> `\
 `#> --- Key Parameters ---`\
 `#> `\
 `#> Mortality:`\
-`#>   expt_death (Intercept)    -1.903 (0.000)`\
+`#>   expt_death (Intercept)    -1.788 (0.000)`\
 `#> `\
 `#> Maturity:`\
-`#>   expt_maturity (Intercept) -1.927 (0.000)`\
+`#>   expt_maturity (Intercept) -2.044 (0.000)`\
 `#> `\
 `#> Reproduction:`\
-`#>   expt_reproduction (Intercept) -5.055 (0.000)`\
-`#>   fitness (Intercept)       -1.470 (0.000)`\
+`#>   expt_reproduction (Intercept) -5.521 (0.000)`\
+`#>   fitness (Intercept)       -0.643 (0.000)`\
 `#> `\
 `#> --- Convergence ---`\
 `#> All parameters within bounds`\
@@ -247,14 +247,14 @@ We can then predict fitness and its confidence interval:
 `#> # A tibble: 100 × 4`\
 `#>    expt_death expt_maturity expt_reproduction fitness`\
 `#>         <dbl>         <dbl>             <dbl>   <dbl>`\
-`#>  1       110.          9.99              5.36    187.`\
-`#>  2       110.          9.99              5.36    187.`\
-`#>  3       110.          9.99              5.36    187.`\
-`#>  4       110.          9.99              5.36    187.`\
-`#>  5       110.          9.99              5.36    187.`\
-`#>  6       110.          9.99              5.36    187.`\
-`#>  7       110.          9.99              5.36    187.`\
-`#>  8       110.          9.99              5.36    187.`\
-`#>  9       110.          9.99              5.36    187.`\
-`#> 10       110.          9.99              5.36    187.`\
+`#>  1       187.          8.12              5.20    345.`\
+`#>  2       187.          8.12              5.20    345.`\
+`#>  3       187.          8.12              5.20    345.`\
+`#>  4       187.          8.12              5.20    345.`\
+`#>  5       187.          8.12              5.20    345.`\
+`#>  6       187.          8.12              5.20    345.`\
+`#>  7       187.          8.12              5.20    345.`\
+`#>  8       187.          8.12              5.20    345.`\
+`#>  9       187.          8.12              5.20    345.`\
+`#> 10       187.          8.12              5.20    345.`\
 `#> # ℹ 90 more rows`

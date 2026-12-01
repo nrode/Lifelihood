@@ -13,6 +13,7 @@ lifelihood_fit_group_by_group(
   n_fit = 1,
   param_bounds_df = NULL,
   MCMC = 0,
+  prob = c(0.025, 0.975),
   interval = 25,
   se.fit = FALSE,
   saveprobevent = 0,
@@ -67,7 +68,14 @@ lifelihood_fit_group_by_group(
 - MCMC:
 
   Perform MCMC sampling of the parameters after convergence to estimate
-  their 95% confidence intervals.
+  their confidence intervals.
+
+- prob:
+
+  Numeric vector of length two with the lower and upper probabilities
+  used to compute the MCMC confidence interval of each parameter. Only
+  used when `MCMC > 0`. Default is `c(0.025, 0.975)`, i.e. a 95%
+  confidence interval.
 
 - interval:
 
