@@ -29,18 +29,37 @@ in addition to the simulated estimates.}
 \item{n_fit}{Number of optimization runs per simulated dataset. Defaults to 3.}
 }
 \value{
-With \code{estimator_properties = FALSE}, a data frame with one row per effect
-and one column per seed. With \code{TRUE}, a list containing this data frame as
-\code{estimated_effects} and named vectors for \code{bias} (mean estimate minus
-original estimate), \code{mse} (mean squared error), and \code{variance} (mean
-squared deviation from the mean simulated estimate).
+With \code{estimator_properties = FALSE}, a data frame of simulated estimates
+with one row per effect and one column per seed, named \code{sim_1}, \code{sim_2}
+and so on. Row names are the effect names.
 
-If the original fit requested MCMC or standard errors, the list also
-contains \code{mcmc_ci_coverage} or \code{se_ci_coverage}, respectively. Coverage is
-the proportion of available refit intervals that contain the original
-estimate, or \code{NA} when no interval is available for that effect. MCMC
-coverage uses the original fit's quantile probabilities. Standard-error
-coverage uses 95\% normal intervals.
+With \code{estimator_properties = TRUE}, a list of two data frames:
+\code{estimated_effects}, exactly as described above, and
+\code{estimator_properties}, which has one row per effect in the same order and
+the following columns:
+\itemize{
+\item \code{expected}: the original fitted coefficient, used as the reference value
+for that effect.
+\item \code{bias}: mean simulated estimate minus \code{expected}.
+\item \code{mse}: mean squared difference between the simulated estimates and
+\code{expected}.
+\item \code{variance}: sample variance of the simulated estimates, using the
+\code{n - 1} denominator.
+\item \code{mcmc_ci_coverage}: present only when the original fit used \code{MCMC > 0}.
+\item \code{se_ci_coverage}: present only when the original fit used
+\code{se.fit = TRUE}.
+\item \code{relative_bias}: \code{bias} divided by \code{abs(expected)}, with non-finite
+values replaced by \code{NA}, which happens when \code{expected} is zero.
+}
+
+Both coverage columns hold the proportion of simulated estimates falling
+inside the original fit's confidence interval for that effect, or \code{NA}
+when that interval is unavailable. \code{mcmc_ci_coverage} uses the original
+fit's MCMC interval, at the quantile probabilities that fit requested.
+\code{se_ci_coverage} uses the original estimate plus or minus 1.96 standard
+errors. Note that this is the proportion of estimates covered by one fixed
+interval, not the usual simulation-study coverage of a reference value by
+each replicate's own interval.
 }
 \description{
 Runs a parametric bootstrap. For each seed, \code{\link[=simulate_life_history]{simulate_life_history()}} simulates

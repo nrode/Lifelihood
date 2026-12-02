@@ -4,7 +4,6 @@
 #' @param seed Integer seed for simulation and refitting.
 #' @param visits Optional visit schedule used to censor the simulated events.
 #' @param n_fit Number of optimization runs per simulated dataset.
-#' @param MCMC,se.fit Settings passed to [lifelihood()] to obtain intervals.
 #'
 #' @return A fitted `lifelihoodResults` object for the simulated dataset.
 #' @keywords internal
@@ -12,9 +11,7 @@ compare_simulation_with_model <- function(
   results,
   seed,
   visits,
-  n_fit,
-  MCMC,
-  se.fit
+  n_fit
 ) {
   withr::with_seed(seed, {
     events <- unique(results$effects$event)
@@ -71,13 +68,11 @@ compare_simulation_with_model <- function(
       config = results$config,
       param_bounds_df = results$param_bounds_df,
       n_fit = n_fit,
-      MCMC = MCMC,
       prob = if (is.null(results$mcmc_prob)) {
         c(0.025, 0.975)
       } else {
         results$mcmc_prob
       },
-      se.fit = se.fit,
       raise_estimation_warning = FALSE
     )
   })
@@ -102,18 +97,36 @@ compare_simulation_with_model <- function(
 #' @param n_fit Number of optimization runs per simulated dataset. Defaults to 3.
 #'
 #' @return
-#' With `estimator_properties = FALSE`, a data frame with one row per effect
-#' and one column per seed. With `TRUE`, a list containing this data frame as
-#' `estimated_effects` and named vectors for `bias` (mean estimate minus
-#' original estimate), `mse` (mean squared error), and `variance` (mean
-#' squared deviation from the mean simulated estimate).
+#' With `estimator_properties = FALSE`, a data frame of simulated estimates
+#' with one row per effect and one column per seed, named `sim_1`, `sim_2`
+#' and so on. Row names are the effect names.
 #'
-#' If the original fit requested MCMC or standard errors, the list also
-#' contains `mcmc_ci_coverage` or `se_ci_coverage`, respectively. Coverage is
-#' the proportion of available refit intervals that contain the original
-#' estimate, or `NA` when no interval is available for that effect. MCMC
-#' coverage uses the original fit's quantile probabilities. Standard-error
-#' coverage uses 95% normal intervals.
+#' With `estimator_properties = TRUE`, a list of two data frames:
+#' `estimated_effects`, exactly as described above, and
+#' `estimator_properties`, which has one row per effect in the same order and
+#' the following columns:
+#'
+#' - `expected`: the original fitted coefficient, used as the reference value
+#'   for that effect.
+#' - `bias`: mean simulated estimate minus `expected`.
+#' - `mse`: mean squared difference between the simulated estimates and
+#'   `expected`.
+#' - `variance`: sample variance of the simulated estimates, using the
+#'   `n - 1` denominator.
+#' - `mcmc_ci_coverage`: present only when the original fit used `MCMC > 0`.
+#' - `se_ci_coverage`: present only when the original fit used
+#'   `se.fit = TRUE`.
+#' - `relative_bias`: `bias` divided by `abs(expected)`, with non-finite
+#'   values replaced by `NA`, which happens when `expected` is zero.
+#'
+#' Both coverage columns hold the proportion of simulated estimates falling
+#' inside the original fit's confidence interval for that effect, or `NA`
+#' when that interval is unavailable. `mcmc_ci_coverage` uses the original
+#' fit's MCMC interval, at the quantile probabilities that fit requested.
+#' `se_ci_coverage` uses the original estimate plus or minus 1.96 standard
+#' errors. Note that this is the proportion of estimates covered by one fixed
+#' interval, not the usual simulation-study coverage of a reference value by
+#' each replicate's own interval.
 #' @export
 parallel_simulation <- function(
   results,
@@ -131,36 +144,6 @@ parallel_simulation <- function(
       call. = FALSE
     )
   }
-  if (
-    !is.numeric(parallel_seeds) ||
-      !is.null(dim(parallel_seeds)) ||
-      length(parallel_seeds) == 0L ||
-      anyNA(parallel_seeds) ||
-      any(abs(parallel_seeds) > .Machine$integer.max) ||
-      any(parallel_seeds != trunc(parallel_seeds))
-  ) {
-    stop(
-      "`parallel_seeds` must be a non-empty vector of integers.",
-      call. = FALSE
-    )
-  }
-  if (
-    !is.numeric(n_fit) ||
-      length(n_fit) != 1L ||
-      is.na(n_fit) ||
-      n_fit < 1L ||
-      n_fit > .Machine$integer.max ||
-      n_fit != trunc(n_fit)
-  ) {
-    stop("`n_fit` must be a positive integer.", call. = FALSE)
-  }
-  if (
-    !is.logical(estimator_properties) ||
-      length(estimator_properties) != 1L ||
-      is.na(estimator_properties)
-  ) {
-    stop("`estimator_properties` must be TRUE or FALSE.", call. = FALSE)
-  }
 
   expected <- coef(results)
   effect_names <- names(expected)
@@ -175,41 +158,22 @@ parallel_simulation <- function(
       results,
       seed,
       visits,
-      n_fit,
-      MCMC,
-      se.fit
+      n_fit
     )
     fit_effects <- coef(fit)
-    if (
-      anyDuplicated(names(fit_effects)) ||
-        !setequal(effect_names, names(fit_effects))
-    ) {
-      stop(
-        "Refit for seed ",
-        seed,
-        " returned a different set of coefficients.",
-        call. = FALSE
-      )
-    }
-    estimate <- fit_effects[effect_names]
-    output <- list(estimate = estimate)
+
+    output <- list(estimate = fit_effects)
     if (MCMC > 0) {
-      ci <- fit$mcmc_ci
-      if (is.null(ci)) {
-        output$mcmc_covered <- rep(NA, length(expected))
-      } else {
-        index <- match(effect_names, ci$name)
-        output$mcmc_covered <- ci$mcmc_lower[index] <= expected &
-          expected <= ci$mcmc_upper[index]
-      }
+      ci <- results$mcmc_ci
+
+      # proportion of simulations within the confidence intervals
+      output$mcmc_covered <- ci$mcmc_lower <= fit_effects &
+        fit_effects <= ci$mcmc_upper
     }
     if (se.fit) {
-      margin <- if (is.null(fit$se)) {
-        NA_real_
-      } else {
-        stats::qnorm(0.975) * fit$se[effect_names]
-      }
-      output$se_covered <- abs(estimate - expected) <= margin
+      margin <- stats::qnorm(0.975) * results$se
+      # proportion of simulations within the confidence intervals
+      output$se_covered <- abs(fit_effects - expected) <= margin
     }
     output
   })
@@ -223,23 +187,37 @@ parallel_simulation <- function(
 
   errors <- estimates - expected
   bias <- rowMeans(errors)
+  n <- length(parallel_seeds)
   output <- list(
     estimated_effects = estimated_effects,
-    bias = bias,
-    mse = rowMeans(errors^2),
-    variance = rowMeans((errors - bias)^2)
+    estimator_properties = data.frame(
+      expected = expected,
+      bias = bias,
+      mse = rowMeans(errors^2),
+      variance = rowMeans((errors - bias)^2) * n / (n - 1)
+    )
   )
+
+  # Compute the proportion of estimates within the confidence interval
   coverage <- function(field) {
     intervals <- do.call(cbind, lapply(simulations, "[[", field))
     proportion <- rowMeans(intervals, na.rm = TRUE)
     proportion[is.nan(proportion)] <- NA_real_
     stats::setNames(proportion, effect_names)
   }
+
   if (MCMC > 0) {
-    output$mcmc_ci_coverage <- coverage("mcmc_covered")
+    output$estimator_properties$mcmc_ci_coverage <- coverage("mcmc_covered")
   }
   if (se.fit) {
-    output$se_ci_coverage <- coverage("se_covered")
+    output$estimator_properties$se_ci_coverage <- coverage("se_covered")
   }
+
+  output$estimator_properties <- output$estimator_properties |>
+    mutate(
+      relative_bias = bias / abs(expected),
+      relative_bias = ifelse(is.infinite(relative_bias), NA, relative_bias)
+    )
+
   output
 }
