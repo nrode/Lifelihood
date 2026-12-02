@@ -76,27 +76,27 @@ First, we need to fit the model with
 `#> Sample size: 550 `\
 `#> `\
 `#> --- Model Fit ---`\
-`#> Log-likelihood:  -32471.619`\
-`#> AIC:             64963.2`\
-`#> BIC:             65006.3`\
+`#> Log-likelihood:  -32471.963`\
+`#> AIC:             64963.9`\
+`#> BIC:             65007.0`\
 `#> `\
 `#> --- Key Parameters ---`\
 `#> `\
 `#> Mortality:`\
-`#>   expt_death (Intercept)    -0.909 (0.000)`\
-`#>   expt_death eff_expt_death_par_1 -0.872 (0.000)`\
-`#>   expt_death eff_expt_death_par_2 -0.902 (0.000)`\
-`#>   survival_param2 (Intercept) -4.882 (0.000)`\
-`#>   ratio_expt_death (Intercept) -4.531 (0.000)`\
+`#>   expt_death (Intercept)    -0.911 (0.000)`\
+`#>   expt_death eff_expt_death_par_1 -3.666 (0.000)`\
+`#>   expt_death eff_expt_death_par_2 -3.694 (0.000)`\
+`#>   survival_param2 (Intercept) -4.878 (0.000)`\
+`#>   ratio_expt_death (Intercept) -1.714 (0.000)`\
 `#> `\
 `#> Maturity:`\
-`#>   expt_maturity (Intercept) -1.476 (0.000)`\
-`#>   maturity_param2 (Intercept) -3.258 (0.000)`\
+`#>   expt_maturity (Intercept) -1.481 (0.000)`\
+`#>   maturity_param2 (Intercept) -3.256 (0.000)`\
 `#> `\
 `#> Reproduction:`\
-`#>   expt_reproduction (Intercept) -4.256 (0.000)`\
+`#>   expt_reproduction (Intercept) -4.258 (0.000)`\
 `#>   reproduction_param2 (Intercept) -5.352 (0.000)`\
-`#>   n_offspring (Intercept)   -2.553 (0.000)`\
+`#>   n_offspring (Intercept)   -2.552 (0.000)`\
 `#> `\
 `#> --- Convergence ---`\
 `#> All parameters within bounds`\
@@ -110,16 +110,16 @@ By default, `lifelihood` will simulate all life history events
 
 \
 [`simulate_life_history`](https://nrode.github.io/Lifelihood/reference/simulate_life_history.md)`(``results``)`` ``|>`` `[`head`](https://rdrr.io/r/utils/head.html)`(``)`\
-`#> # A tibble: 6 × 120`\
+`#> # A tibble: 6 × 117`\
 `#>   par   spore block   sex sex_start sex_end total_n_offspring total_n_clutches`\
 `#>   <fct> <fct> <int> <int>     <int>   <int>             <dbl>            <dbl>`\
-`#> 1 0     0         1     0        13    1000               120               26`\
-`#> 2 0     0         1     0        13    1000                92               20`\
-`#> 3 0     0         1     0        15    1000                69               14`\
-`#> 4 0     0         1     0        14    1000                48               11`\
-`#> 5 0     0         1     0        19    1000                23                6`\
-`#> 6 0     0         1     0        12    1000                80               19`\
-`#> # ℹ 112 more variables: maturity_start <dbl>, maturity_end <dbl>,`\
+`#> 1 0     0         1     0        13    1000                37               10`\
+`#> 2 0     0         1     0        13    1000                97               24`\
+`#> 3 0     0         1     0        15    1000                52               10`\
+`#> 4 0     0         1     0        14    1000                43               12`\
+`#> 5 0     0         1     0        19    1000                16                4`\
+`#> 6 0     0         1     0        12    1000                71               13`\
+`#> # ℹ 109 more variables: maturity_start <dbl>, maturity_end <dbl>,`\
 `#> #   clutch_start_1 <dbl>, clutch_end_1 <dbl>, clutch_size_1 <int>,`\
 `#> #   clutch_start_2 <dbl>, clutch_end_2 <dbl>, clutch_size_2 <int>,`\
 `#> #   clutch_start_3 <dbl>, clutch_end_3 <dbl>, clutch_size_3 <int>,`\
@@ -134,12 +134,12 @@ But you can specify which event you want:
 `#> # A tibble: 6 × 10`\
 `#>   par   spore block   sex sex_start sex_end maturity_start maturity_end`\
 `#>   <fct> <fct> <int> <int>     <int>   <int>          <dbl>        <dbl>`\
-`#> 1 0     0         1     0        13    1000           12.2         12.2`\
-`#> 2 0     0         1     0        13    1000           14.3         14.3`\
-`#> 3 0     0         1     0        15    1000           13.0         13.0`\
-`#> 4 0     0         1     0        14    1000           12.0         12.0`\
-`#> 5 0     0         1     0        19    1000           13.0         13.0`\
-`#> 6 0     0         1     0        12    1000           13.4         13.4`\
+`#> 1 0     0         1     0        13    1000           12.8         12.8`\
+`#> 2 0     0         1     0        13    1000           13.6         13.6`\
+`#> 3 0     0         1     0        15    1000           12.2         12.2`\
+`#> 4 0     0         1     0        14    1000           13.5         13.5`\
+`#> 5 0     0         1     0        19    1000           13.6         13.6`\
+`#> 6 0     0         1     0        12    1000           13.3         13.3`\
 `#> # ℹ 2 more variables: total_n_offspring <dbl>, total_n_clutches <dbl>`
 
 ## Simulations with visit masks
@@ -184,12 +184,12 @@ To use censoring intervals in the simulation, pass visits explicitly:
 `#> # A tibble: 6 × 11`\
 `#>   par   spore block   sex sex_start sex_end maturity maturity_start maturity_end`\
 `#>   <fct> <fct> <int> <int>     <int>   <int>    <dbl>          <dbl>        <dbl>`\
-`#> 1 0     0         1     0        13    1000     12.1             12           13`\
-`#> 2 0     0         1     0        13    1000     13.1             13           14`\
-`#> 3 0     0         1     0        15    1000     13.4             13           14`\
-`#> 4 0     0         1     0        14    1000     11.9             11           12`\
-`#> 5 0     0         1     0        19    1000     12.2             12           13`\
-`#> 6 0     0         1     0        12    1000     13.5             13           14`\
+`#> 1 0     0         1     0        13    1000     13.4             13           14`\
+`#> 2 0     0         1     0        13    1000     13.3             13           14`\
+`#> 3 0     0         1     0        15    1000     14.2             14           15`\
+`#> 4 0     0         1     0        14    1000     12.1             12           13`\
+`#> 5 0     0         1     0        19    1000     13.1             13           14`\
+`#> 6 0     0         1     0        12    1000     11.9             11           12`\
 `#> # ℹ 2 more variables: total_n_offspring <dbl>, total_n_clutches <dbl>`
 
 Ideally, provide the date of each visit explicitly for every block in
@@ -234,12 +234,12 @@ function:
 `#> # A tibble: 6 × 11`\
 `#>   par   spore block   sex sex_start sex_end maturity maturity_start maturity_end`\
 `#>   <fct> <fct> <int> <int>     <int>   <int>    <dbl>          <dbl>        <dbl>`\
-`#> 1 0     0         1     0        13    1000     13.0             12           13`\
-`#> 2 0     0         1     0        13    1000     13.0             13           14`\
-`#> 3 0     0         1     0        15    1000     12.5             12           13`\
-`#> 4 0     0         1     0        14    1000     12.8             12           13`\
+`#> 1 0     0         1     0        13    1000     12.9             12           13`\
+`#> 2 0     0         1     0        13    1000     12.5             12           13`\
+`#> 3 0     0         1     0        15    1000     13.1             13           14`\
+`#> 4 0     0         1     0        14    1000     12.4             12           13`\
 `#> 5 0     0         1     0        19    1000     13.1             13           14`\
-`#> 6 0     0         1     0        12    1000     12.5             12           13`\
+`#> 6 0     0         1     0        12    1000     12.9             12           13`\
 `#> # ℹ 2 more variables: total_n_offspring <dbl>, total_n_clutches <dbl>`
 
 ## Details
@@ -264,8 +264,8 @@ the reproduction-survival trade-off simulation.
 `#> 1 0     0         1     0        13    1000      79.8     12.6             12`\
 `#> 2 0     0         1     0        13    1000      80.9     13.1             13`\
 `#> 3 0     0         1     0        15    1000      83.1     12.5             12`\
-`#> 4 0     0         1     0        14    1000      93.9     14.0             14`\
-`#> 5 0     0         1     0        19    1000      92.1     13.2             13`\
+`#> 4 0     0         1     0        14    1000      93.8     14.0             13`\
+`#> 5 0     0         1     0        19    1000      92.0     13.2             13`\
 `#> 6 0     0         1     0        12    1000      70.9     12.5             12`\
 `#> # ℹ 107 more variables: maturity_end <dbl>, mortality_start <dbl>,`\
 `#> #   mortality_end <dbl>, clutch_start_1 <dbl>, clutch_end_1 <dbl>,`\

@@ -51,6 +51,8 @@
   : Assess estimation quality by simulation
 - [`plot(`*`<lifelihoodGOF>`*`)`](https://nrode.github.io/Lifelihood/reference/plot.lifelihoodGOF.md)
   : Plot goodness-of-fit histogram
+- [`plot_estimator_properties()`](https://nrode.github.io/Lifelihood/reference/plot_estimator_properties.md)
+  : Plot estimator properties
 - [`prediction()`](https://nrode.github.io/Lifelihood/reference/prediction.md)
   : Prediction from a lifelihood model at new data values
 - [`simulate_life_history()`](https://nrode.github.io/Lifelihood/reference/simulate_life_history.md)

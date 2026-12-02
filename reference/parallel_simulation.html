@@ -126,17 +126,32 @@ in addition to the simulated estimates.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>With <code>estimator_properties = FALSE</code>, a data frame with one row per effect
-and one column per seed. With <code>TRUE</code>, a list containing this data frame as
-<code>estimated_effects</code> and named vectors for <code>bias</code> (mean estimate minus
-original estimate), <code>mse</code> (mean squared error), and <code>variance</code> (mean
-squared deviation from the mean simulated estimate).</p>
-<p>If the original fit requested MCMC or standard errors, the list also
-contains <code>mcmc_ci_coverage</code> or <code>se_ci_coverage</code>, respectively. Coverage is
-the proportion of available refit intervals that contain the original
-estimate, or <code>NA</code> when no interval is available for that effect. MCMC
-coverage uses the original fit's quantile probabilities. Standard-error
-coverage uses 95% normal intervals.</p>
+    <p>With <code>estimator_properties = FALSE</code>, a data frame of simulated estimates
+with one row per effect and one column per seed, named <code>sim_1</code>, <code>sim_2</code>
+and so on. Row names are the effect names.</p>
+<p>With <code>estimator_properties = TRUE</code>, a list of two data frames:
+<code>estimated_effects</code>, exactly as described above, and
+<code>estimator_properties</code>, which has one row per effect in the same order and
+the following columns:</p><ul><li><p><code>expected</code>: the original fitted coefficient, used as the reference value
+for that effect.</p></li>
+<li><p><code>bias</code>: mean simulated estimate minus <code>expected</code>.</p></li>
+<li><p><code>mse</code>: mean squared difference between the simulated estimates and
+<code>expected</code>.</p></li>
+<li><p><code>variance</code>: sample variance of the simulated estimates, using the
+<code>n - 1</code> denominator.</p></li>
+<li><p><code>mcmc_ci_coverage</code>: present only when the original fit used <code>MCMC &gt; 0</code>.</p></li>
+<li><p><code>se_ci_coverage</code>: present only when the original fit used
+<code>se.fit = TRUE</code>.</p></li>
+<li><p><code>relative_bias</code>: <code>bias</code> divided by <code>abs(expected)</code>, with non-finite
+values replaced by <code>NA</code>, which happens when <code>expected</code> is zero.</p></li>
+</ul><p>Both coverage columns hold the proportion of simulated estimates falling
+inside the original fit's confidence interval for that effect, or <code>NA</code>
+when that interval is unavailable. <code>mcmc_ci_coverage</code> uses the original
+fit's MCMC interval, at the quantile probabilities that fit requested.
+<code>se_ci_coverage</code> uses the original estimate plus or minus 1.96 standard
+errors. Note that this is the proportion of estimates covered by one fixed
+interval, not the usual simulation-study coverage of a reference value by
+each replicate's own interval.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

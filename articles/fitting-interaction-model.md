@@ -57,7 +57,7 @@
 `}``)`\
 `time_default`\
 `#>    user  system elapsed `\
-`#>   9.034   0.069   9.393`
+`#>  14.380   0.162  15.724`
 
 - Interaction model using the `group_by_group` argument (which defaults
   to `FALSE`)
@@ -72,7 +72,7 @@
 `}``)`\
 `time_gbg`\
 `#>    user  system elapsed `\
-`#>   0.627   0.038   0.736`
+`#>   1.110   0.129   1.290`
 
 Fitting the interaction model with `group_by_group = TRUE` is faster
 than fitting the default model.

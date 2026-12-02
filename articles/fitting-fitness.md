@@ -71,24 +71,24 @@ We can then predict fitness and its confidence interval:
 `#> Sample size: 18 `\
 `#> `\
 `#> --- Model Fit ---`\
-`#> Log-likelihood:  -171.128`\
-`#> AIC:             356.3`\
-`#> BIC:             362.5`\
+`#> Log-likelihood:  -171.091`\
+`#> AIC:             356.2`\
+`#> BIC:             362.4`\
 `#> `\
 `#> --- Key Parameters ---`\
 `#> `\
 `#> Mortality:`\
-`#>   expt_death (Intercept)    -0.951 (0.000)`\
-`#>   survival_param2 (Intercept) -5.778 (0.000)`\
+`#>   expt_death (Intercept)    -0.977 (0.000)`\
+`#>   survival_param2 (Intercept) -5.771 (0.000)`\
 `#> `\
 `#> Maturity:`\
-`#>   expt_maturity (Intercept) -0.958 (0.000)`\
-`#>   maturity_param2 (Intercept) -3.550 (0.000)`\
+`#>   expt_maturity (Intercept) -0.960 (0.000)`\
+`#>   maturity_param2 (Intercept) -3.555 (0.000)`\
 `#> `\
 `#> Reproduction:`\
-`#>   expt_reproduction (Intercept) -3.316 (0.000)`\
-`#>   reproduction_param2 (Intercept) -5.342 (0.000)`\
-`#>   fitness (Intercept)       -4.059 (0.000)`\
+`#>   expt_reproduction (Intercept) -3.641 (0.000)`\
+`#>   reproduction_param2 (Intercept) -5.271 (0.000)`\
+`#>   fitness (Intercept)       -3.764 (0.000)`\
 `#> `\
 `#> --- Convergence ---`\
 `#> All parameters within bounds`\
@@ -96,9 +96,9 @@ We can then predict fitness and its confidence interval:
 `#> ======================`\
 \
 [`prediction`](https://nrode.github.io/Lifelihood/reference/prediction.md)`(``results``, ``"fitness"``, type ``=`` ``"response"``)`\
-`#>  [1] 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956`\
-`#>  [9] 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956 16.96956`\
-`#> [17] 16.96956 16.96956`
+`#>  [1] 22.66919 22.66919 22.66919 22.66919 22.66919 22.66919 22.66919 22.66919`\
+`#>  [9] 22.66919 22.66919 22.66919 22.66919 22.66919 22.66919 22.66919 22.66919`\
+`#> [17] 22.66919 22.66919`
 
 ## Using simulated data
 
@@ -180,15 +180,15 @@ We can then predict fitness and its confidence interval:
 \
 [`default_bounds_df`](https://nrode.github.io/Lifelihood/reference/default_bounds_df.md)`(``lifelihoodData``)`\
 `#>                                param   min     max`\
-`#> 1                         expt_death 0.001  1305.4`\
+`#> 1                         expt_death 0.001  1566.2`\
 `#> 2                    survival_param2  0.05    1000`\
 `#> 3                   ratio_expt_death  0.01     100`\
 `#> 4                         prob_death 1e-05 0.99999`\
 `#> 5                          sex_ratio 1e-05 0.99999`\
-`#> 6                      expt_maturity 0.001    70.8`\
+`#> 6                      expt_maturity 0.001    89.6`\
 `#> 7                    maturity_param2  0.05    1000`\
 `#> 8                ratio_expt_maturity  0.01     100`\
-`#> 9                  expt_reproduction 0.001  1305.4`\
+`#> 9                  expt_reproduction 0.001  1566.2`\
 `#> 10               reproduction_param2  0.05    1000`\
 `#> 11                       n_offspring     1      50`\
 `#> 12             increase_death_hazard 1e-05      10`\
@@ -207,7 +207,7 @@ We can then predict fitness and its confidence interval:
 `  delete_temp_files ``=`` ``FALSE`\
 `)`\
 `#> Warning in lifelihood(lifelihoodData, config = config_fitness, n_fit = 10, :`\
-`#> Best and second-best likelihoods for model row 1 differ by 4.976 (> 0.1).`\
+`#> Best and second-best likelihoods for model row 1 differ by 3.224 (> 0.1).`\
 `#> Consider increasing n_fit (currently 10) to be sure of model convergence and`\
 `#> find the model with highest log-likelihood.`\
 \
@@ -218,21 +218,21 @@ We can then predict fitness and its confidence interval:
 `#> Sample size: 100 `\
 `#> `\
 `#> --- Model Fit ---`\
-`#> Log-likelihood:  -15970.509`\
-`#> AIC:             31949.0`\
-`#> BIC:             31959.4`\
+`#> Log-likelihood:  -18892.929`\
+`#> AIC:             37793.9`\
+`#> BIC:             37804.3`\
 `#> `\
 `#> --- Key Parameters ---`\
 `#> `\
 `#> Mortality:`\
-`#>   expt_death (Intercept)    -1.788 (0.000)`\
+`#>   expt_death (Intercept)    -2.517 (0.000)`\
 `#> `\
 `#> Maturity:`\
-`#>   expt_maturity (Intercept) -2.044 (0.000)`\
+`#>   expt_maturity (Intercept) -2.026 (0.000)`\
 `#> `\
 `#> Reproduction:`\
-`#>   expt_reproduction (Intercept) -5.521 (0.000)`\
-`#>   fitness (Intercept)       -0.643 (0.000)`\
+`#>   expt_reproduction (Intercept) -5.676 (0.000)`\
+`#>   fitness (Intercept)       -1.349 (0.000)`\
 `#> `\
 `#> --- Convergence ---`\
 `#> All parameters within bounds`\
@@ -247,14 +247,14 @@ We can then predict fitness and its confidence interval:
 `#> # A tibble: 100 × 4`\
 `#>    expt_death expt_maturity expt_reproduction fitness`\
 `#>         <dbl>         <dbl>             <dbl>   <dbl>`\
-`#>  1       187.          8.12              5.20    345.`\
-`#>  2       187.          8.12              5.20    345.`\
-`#>  3       187.          8.12              5.20    345.`\
-`#>  4       187.          8.12              5.20    345.`\
-`#>  5       187.          8.12              5.20    345.`\
-`#>  6       187.          8.12              5.20    345.`\
-`#>  7       187.          8.12              5.20    345.`\
-`#>  8       187.          8.12              5.20    345.`\
-`#>  9       187.          8.12              5.20    345.`\
-`#> 10       187.          8.12              5.20    345.`\
+`#>  1       117.          10.4              5.35    206.`\
+`#>  2       117.          10.4              5.35    206.`\
+`#>  3       117.          10.4              5.35    206.`\
+`#>  4       117.          10.4              5.35    206.`\
+`#>  5       117.          10.4              5.35    206.`\
+`#>  6       117.          10.4              5.35    206.`\
+`#>  7       117.          10.4              5.35    206.`\
+`#>  8       117.          10.4              5.35    206.`\
+`#>  9       117.          10.4              5.35    206.`\
+`#> 10       117.          10.4              5.35    206.`\
 `#> # ℹ 90 more rows`

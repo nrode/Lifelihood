@@ -317,9 +317,9 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 64971.16</span></span>
+<span><span class="co">#&gt; [1] 64959.56</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">BIC</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 65014.26</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 65002.66</span></span></code></pre></div>
 </div>
 </section><section class="level3"><h3 id="summary-results">Summary results<a class="anchor" aria-label="anchor" href="#summary-results"></a>
 </h3>
@@ -327,27 +327,27 @@
 <div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/coef.html">coef</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          int_expt_death    eff_expt_death_par_1    eff_expt_death_par_2 </span></span>
-<span><span class="co">#&gt;              -0.9148435              -2.3752133              -2.4116416 </span></span>
+<span><span class="co">#&gt;              -0.9088745              -2.2448609              -2.2645269 </span></span>
 <span><span class="co">#&gt;     int_survival_param2    int_ratio_expt_death       int_expt_maturity </span></span>
-<span><span class="co">#&gt;              -4.9124824              -3.0963164              -1.4006026 </span></span>
+<span><span class="co">#&gt;              -4.8810826              -3.2400673              -1.4465590 </span></span>
 <span><span class="co">#&gt;     int_maturity_param2   int_expt_reproduction int_reproduction_param2 </span></span>
-<span><span class="co">#&gt;              -3.3020991              -4.2602187              -5.3492796 </span></span>
+<span><span class="co">#&gt;              -3.2788790              -4.2560775              -5.3522101 </span></span>
 <span><span class="co">#&gt;         int_n_offspring </span></span>
-<span><span class="co">#&gt;              -2.5527641</span></span>
+<span><span class="co">#&gt;              -2.5512814</span></span>
 <span><span class="fu"><a href="../reference/coef.html">coeff</a></span><span class="op">(</span><span class="va">results</span>, <span class="st">"expt_death"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       int_expt_death eff_expt_death_par_1 eff_expt_death_par_2 </span></span>
-<span><span class="co">#&gt;           -0.9148435           -2.3752133           -2.4116416</span></span>
+<span><span class="co">#&gt;           -0.9088745           -2.2448609           -2.2645269</span></span>
 <span><span class="fu"><a href="../reference/coef.html">coeff</a></span><span class="op">(</span><span class="va">results</span>, <span class="st">"survival_param2"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; int_survival_param2 </span></span>
-<span><span class="co">#&gt;           -4.912482</span></span>
+<span><span class="co">#&gt;           -4.881083</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 64971.16</span></span>
+<span><span class="co">#&gt; [1] 64959.56</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">BIC</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 65014.26</span></span>
+<span><span class="co">#&gt; [1] 65002.66</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/logLik.html" class="external-link">logLik</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -32475.58</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] -32469.78</span></span></code></pre></div>
 </div>
 </section><section class="level3"><h3 id="prediction-on-new-data">Prediction on new data<a class="anchor" aria-label="anchor" href="#prediction-on-new-data"></a>
 </h3>
@@ -363,7 +363,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/prediction.html">prediction</a></span><span class="op">(</span><span class="va">results</span>, <span class="st">"expt_death"</span>, newdata <span class="op">=</span> <span class="va">newdata</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.9148435 -3.2900568 -3.3264851 -0.9148435 -3.2900568 -3.3264851 -3.2900568</span></span>
+<span><span class="co">#&gt; [1] -0.9088745 -3.1537354 -3.1734014 -0.9088745 -3.1537354 -3.1734014 -3.1537354</span></span>
 <span><span class="fu"><a href="../reference/prediction.html">prediction</a></span><span class="op">(</span><span class="va">results</span>, <span class="st">"expt_death"</span>, newdata <span class="op">=</span> <span class="va">newdata</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; numeric(0)</span></span></code></pre></div>
 </div>

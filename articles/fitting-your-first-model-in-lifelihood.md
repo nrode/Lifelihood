@@ -237,11 +237,7 @@ model:
 `  raise_estimation_warning ``=`` ``FALSE`\
 `)`\
 `#> Warning in lifelihood(lifelihoodData = data_multiple, config = config, n_fit =`\
-`#> 2, : Best and second-best likelihoods for model row 1 differ by 11.275 (> 0.1).`\
-`#> Consider increasing n_fit (currently 2) to be sure of model convergence and`\
-`#> find the model with highest log-likelihood.`\
-`#> Warning in lifelihood(lifelihoodData = data_multiple, config = config, n_fit =`\
-`#> 2, : Best and second-best likelihoods for model row 2 differ by 0.173 (> 0.1).`\
+`#> 2, : Best and second-best likelihoods for model row 1 differ by 5.84 (> 0.1).`\
 `#> Consider increasing n_fit (currently 2) to be sure of model convergence and`\
 `#> find the model with highest log-likelihood.`\
 \
@@ -250,10 +246,10 @@ model:
 `#> # A tibble: 4 × 20`\
 `#>   fit          seeds dist_maturity dist_reproduction dist_mortality n_parameters`\
 `#>   <chr>        <chr> <chr>         <chr>             <chr>                 <int>`\
-`#> 1 lifelihood_… 8354… gam           lgn               wei                      10`\
-`#> 2 lifelihood_… 9898… gam           lgn               wei                      10`\
-`#> 3 lifelihood_… 2254… exp           exp               exp                       7`\
-`#> 4 lifelihood_… 6497… exp           exp               exp                       7`\
+`#> 1 lifelihood_… 8886… gam           lgn               wei                      10`\
+`#> 2 lifelihood_… 1844… gam           lgn               wei                      10`\
+`#> 3 lifelihood_… 4500… exp           exp               exp                       7`\
+`#> 4 lifelihood_… 1852… exp           exp               exp                       7`\
 `#> # ℹ 14 more variables: likelihood <dbl>, AIC <dbl>, AICc <dbl>, ΔAICc <dbl>,`\
 `#> #   int_expt_death <dbl>, eff_expt_death_par_1 <dbl>,`\
 `#> #   eff_expt_death_par_2 <dbl>, int_survival_param2 <dbl>,`\

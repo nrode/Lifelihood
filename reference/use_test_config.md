@@ -40,5 +40,5 @@ Absolute path to the configuration file
 
 ``` r
 use_test_config("config")
-#> [1] "/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/RtmpwKoYFV/temp_libpath120e79316f28/lifelihood/configs/config.yaml"
+#> [1] "/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/RtmpQ39gmE/temp_libpath1813147d5f82/lifelihood/configs/config.yaml"
 ```

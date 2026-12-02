@@ -200,36 +200,36 @@
 
 \
 [`AIC`](https://rdrr.io/r/stats/AIC.html)`(``results``)`\
-`#> [1] 64971.16`\
+`#> [1] 64959.56`\
 [`BIC`](https://rdrr.io/r/stats/AIC.html)`(``results``)`\
-`#> [1] 65014.26`
+`#> [1] 65002.66`
 
 ### Summary results
 
 \
 [`coef`](https://nrode.github.io/Lifelihood/reference/coef.md)`(``results``)`\
 `#>          int_expt_death    eff_expt_death_par_1    eff_expt_death_par_2 `\
-`#>              -0.9148435              -2.3752133              -2.4116416 `\
+`#>              -0.9088745              -2.2448609              -2.2645269 `\
 `#>     int_survival_param2    int_ratio_expt_death       int_expt_maturity `\
-`#>              -4.9124824              -3.0963164              -1.4006026 `\
+`#>              -4.8810826              -3.2400673              -1.4465590 `\
 `#>     int_maturity_param2   int_expt_reproduction int_reproduction_param2 `\
-`#>              -3.3020991              -4.2602187              -5.3492796 `\
+`#>              -3.2788790              -4.2560775              -5.3522101 `\
 `#>         int_n_offspring `\
-`#>              -2.5527641`\
+`#>              -2.5512814`\
 [`coeff`](https://nrode.github.io/Lifelihood/reference/coef.md)`(``results``, ``"expt_death"``)`\
 `#>       int_expt_death eff_expt_death_par_1 eff_expt_death_par_2 `\
-`#>           -0.9148435           -2.3752133           -2.4116416`\
+`#>           -0.9088745           -2.2448609           -2.2645269`\
 [`coeff`](https://nrode.github.io/Lifelihood/reference/coef.md)`(``results``, ``"survival_param2"``)`\
 `#> int_survival_param2 `\
-`#>           -4.912482`\
+`#>           -4.881083`\
 \
 [`AIC`](https://rdrr.io/r/stats/AIC.html)`(``results``)`\
-`#> [1] 64971.16`\
+`#> [1] 64959.56`\
 [`BIC`](https://rdrr.io/r/stats/AIC.html)`(``results``)`\
-`#> [1] 65014.26`\
+`#> [1] 65002.66`\
 \
 [`logLik`](https://rdrr.io/r/stats/logLik.html)`(``results``)`\
-`#> [1] -32475.58`
+`#> [1] -32469.78`
 
 ### Prediction on new data
 
@@ -244,6 +244,6 @@
 `  ``)`\
 \
 [`prediction`](https://nrode.github.io/Lifelihood/reference/prediction.md)`(``results``, ``"expt_death"``, newdata ``=`` ``newdata``)`\
-`#> [1] -0.9148435 -3.2900568 -3.3264851 -0.9148435 -3.2900568 -3.3264851 -3.2900568`\
+`#> [1] -0.9088745 -3.1537354 -3.1734014 -0.9088745 -3.1537354 -3.1734014 -3.1537354`\
 [`prediction`](https://nrode.github.io/Lifelihood/reference/prediction.md)`(``results``, ``"expt_death"``, newdata ``=`` ``newdata``, type ``=`` ``"response"``)`\
 `#> numeric(0)`

@@ -262,10 +262,10 @@
 <span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
 <span><span class="co">#&gt;   geno  longevity</span></span>
 <span><span class="co">#&gt;   &lt;fct&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 0          91.9</span></span>
-<span><span class="co">#&gt; 2 1         102. </span></span>
-<span><span class="co">#&gt; 3 2          81.3</span></span>
-<span><span class="co">#&gt; 4 3         105.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 0          82.7</span></span>
+<span><span class="co">#&gt; 2 1         104. </span></span>
+<span><span class="co">#&gt; 3 2          77.7</span></span>
+<span><span class="co">#&gt; 4 3         103.</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h3 id="from-scratch-without-tradeoffs">From scratch without tradeoffs<a class="anchor" aria-label="anchor" href="#from-scratch-without-tradeoffs"></a>
 </h3>
@@ -349,21 +349,21 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Maturity correspond to first clutch as arguement matclutch is true in the Lifehood object provided"</span></span>
 <span><span class="va">sim_data</span></span>
-<span><span class="co">#&gt; # A tibble: 400 × 110</span></span>
+<span><span class="co">#&gt; # A tibble: 400 × 113</span></span>
 <span><span class="co">#&gt;    geno  block   sex sex_start sex_end mortality mortality_start mortality_end</span></span>
 <span><span class="co">#&gt;    &lt;fct&gt; &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;           &lt;dbl&gt;         &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt;  1 0         1     0       990    1000      93.8            93.8          93.9</span></span>
-<span><span class="co">#&gt;  2 0         1     0       990    1000     105.            105           105. </span></span>
-<span><span class="co">#&gt;  3 0         1     0       990    1000     114.            114.          114. </span></span>
-<span><span class="co">#&gt;  4 0         1     0       990    1000     106.            106.          106. </span></span>
-<span><span class="co">#&gt;  5 0         1     0       990    1000     120.            120.          120  </span></span>
-<span><span class="co">#&gt;  6 0         1     0       990    1000      71.7            71.6          71.7</span></span>
-<span><span class="co">#&gt;  7 0         1     0       990    1000      27.8            27.8          27.9</span></span>
-<span><span class="co">#&gt;  8 0         1     0       990    1000      98.3            98.2          98.3</span></span>
-<span><span class="co">#&gt;  9 0         1     0       990    1000      88.0            87.9          88  </span></span>
-<span><span class="co">#&gt; 10 0         1     0       990    1000      47.8            47.7          47.8</span></span>
+<span><span class="co">#&gt;  1 0         1     0       990    1000      58.6            58.6          58.7</span></span>
+<span><span class="co">#&gt;  2 0         1     0       990    1000      81.9            81.9          82  </span></span>
+<span><span class="co">#&gt;  3 0         1     0       990    1000      96.6            96.5          96.6</span></span>
+<span><span class="co">#&gt;  4 0         1     0       990    1000      40.6            40.6          40.7</span></span>
+<span><span class="co">#&gt;  5 0         1     0       990    1000      71.5            71.5          71.6</span></span>
+<span><span class="co">#&gt;  6 0         1     0       990    1000     111.            111.          112. </span></span>
+<span><span class="co">#&gt;  7 0         1     0       990    1000     112.            112           112. </span></span>
+<span><span class="co">#&gt;  8 0         1     0       990    1000      97.9            97.9          98  </span></span>
+<span><span class="co">#&gt;  9 0         1     0       990    1000      65.0            65            65.1</span></span>
+<span><span class="co">#&gt; 10 0         1     0       990    1000      89.5            89.4          89.5</span></span>
 <span><span class="co">#&gt; # ℹ 390 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 102 more variables: maturity &lt;dbl&gt;, maturity_start &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; # ℹ 105 more variables: maturity &lt;dbl&gt;, maturity_start &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   maturity_end &lt;dbl&gt;, first_clutch_size &lt;int&gt;, clutch_start_2 &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   clutch_end_2 &lt;dbl&gt;, clutch_size_2 &lt;int&gt;, clutch_start_3 &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   clutch_end_3 &lt;dbl&gt;, clutch_size_3 &lt;int&gt;, clutch_start_4 &lt;dbl&gt;,</span></span>
@@ -377,10 +377,10 @@
 <span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
 <span><span class="co">#&gt;   geno  longevity</span></span>
 <span><span class="co">#&gt;   &lt;fct&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 0          84.2</span></span>
-<span><span class="co">#&gt; 2 1          99.0</span></span>
-<span><span class="co">#&gt; 3 2          81.1</span></span>
-<span><span class="co">#&gt; 4 3         104.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 0          80.5</span></span>
+<span><span class="co">#&gt; 2 1         100. </span></span>
+<span><span class="co">#&gt; 3 2          82.2</span></span>
+<span><span class="co">#&gt; 4 3         110.</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h3 id="from-scratch-with-tradeoffs">From scratch with tradeoffs<a class="anchor" aria-label="anchor" href="#from-scratch-with-tradeoffs"></a>
 </h3>

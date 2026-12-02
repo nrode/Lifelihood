@@ -50,15 +50,40 @@ parallel_simulation(
 
 ## Value
 
-With `estimator_properties = FALSE`, a data frame with one row per
-effect and one column per seed. With `TRUE`, a list containing this data
-frame as `estimated_effects` and named vectors for `bias` (mean estimate
-minus original estimate), `mse` (mean squared error), and `variance`
-(mean squared deviation from the mean simulated estimate).
+With `estimator_properties = FALSE`, a data frame of simulated estimates
+with one row per effect and one column per seed, named `sim_1`, `sim_2`
+and so on. Row names are the effect names.
 
-If the original fit requested MCMC or standard errors, the list also
-contains `mcmc_ci_coverage` or `se_ci_coverage`, respectively. Coverage
-is the proportion of available refit intervals that contain the original
-estimate, or `NA` when no interval is available for that effect. MCMC
-coverage uses the original fit's quantile probabilities. Standard-error
-coverage uses 95% normal intervals.
+With `estimator_properties = TRUE`, a list of two data frames:
+`estimated_effects`, exactly as described above, and
+`estimator_properties`, which has one row per effect in the same order
+and the following columns:
+
+- `expected`: the original fitted coefficient, used as the reference
+  value for that effect.
+
+- `bias`: mean simulated estimate minus `expected`.
+
+- `mse`: mean squared difference between the simulated estimates and
+  `expected`.
+
+- `variance`: sample variance of the simulated estimates, using the
+  `n - 1` denominator.
+
+- `mcmc_ci_coverage`: present only when the original fit used
+  `MCMC > 0`.
+
+- `se_ci_coverage`: present only when the original fit used
+  `se.fit = TRUE`.
+
+- `relative_bias`: `bias` divided by `abs(expected)`, with non-finite
+  values replaced by `NA`, which happens when `expected` is zero.
+
+Both coverage columns hold the proportion of simulated estimates falling
+inside the original fit's confidence interval for that effect, or `NA`
+when that interval is unavailable. `mcmc_ci_coverage` uses the original
+fit's MCMC interval, at the quantile probabilities that fit requested.
+`se_ci_coverage` uses the original estimate plus or minus 1.96 standard
+errors. Note that this is the proportion of estimates covered by one
+fixed interval, not the usual simulation-study coverage of a reference
+value by each replicate's own interval.

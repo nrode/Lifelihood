@@ -145,10 +145,10 @@
 `#> # A tibble: 4 × 2`\
 `#>   geno  longevity`\
 `#>   <fct>     <dbl>`\
-`#> 1 0          91.9`\
-`#> 2 1         102. `\
-`#> 3 2          81.3`\
-`#> 4 3         105.`
+`#> 1 0          82.7`\
+`#> 2 1         104. `\
+`#> 3 2          77.7`\
+`#> 4 3         103.`
 
 ### From scratch without tradeoffs
 
@@ -231,21 +231,21 @@
 `)`\
 `#> [1] "Maturity correspond to first clutch as arguement matclutch is true in the Lifehood object provided"`\
 `sim_data`\
-`#> # A tibble: 400 × 110`\
+`#> # A tibble: 400 × 113`\
 `#>    geno  block   sex sex_start sex_end mortality mortality_start mortality_end`\
 `#>    <fct> <dbl> <dbl>     <dbl>   <dbl>     <dbl>           <dbl>         <dbl>`\
-`#>  1 0         1     0       990    1000      93.8            93.8          93.9`\
-`#>  2 0         1     0       990    1000     105.            105           105. `\
-`#>  3 0         1     0       990    1000     114.            114.          114. `\
-`#>  4 0         1     0       990    1000     106.            106.          106. `\
-`#>  5 0         1     0       990    1000     120.            120.          120  `\
-`#>  6 0         1     0       990    1000      71.7            71.6          71.7`\
-`#>  7 0         1     0       990    1000      27.8            27.8          27.9`\
-`#>  8 0         1     0       990    1000      98.3            98.2          98.3`\
-`#>  9 0         1     0       990    1000      88.0            87.9          88  `\
-`#> 10 0         1     0       990    1000      47.8            47.7          47.8`\
+`#>  1 0         1     0       990    1000      58.6            58.6          58.7`\
+`#>  2 0         1     0       990    1000      81.9            81.9          82  `\
+`#>  3 0         1     0       990    1000      96.6            96.5          96.6`\
+`#>  4 0         1     0       990    1000      40.6            40.6          40.7`\
+`#>  5 0         1     0       990    1000      71.5            71.5          71.6`\
+`#>  6 0         1     0       990    1000     111.            111.          112. `\
+`#>  7 0         1     0       990    1000     112.            112           112. `\
+`#>  8 0         1     0       990    1000      97.9            97.9          98  `\
+`#>  9 0         1     0       990    1000      65.0            65            65.1`\
+`#> 10 0         1     0       990    1000      89.5            89.4          89.5`\
 `#> # ℹ 390 more rows`\
-`#> # ℹ 102 more variables: maturity <dbl>, maturity_start <dbl>,`\
+`#> # ℹ 105 more variables: maturity <dbl>, maturity_start <dbl>,`\
 `#> #   maturity_end <dbl>, first_clutch_size <int>, clutch_start_2 <dbl>,`\
 `#> #   clutch_end_2 <dbl>, clutch_size_2 <int>, clutch_start_3 <dbl>,`\
 `#> #   clutch_end_3 <dbl>, clutch_size_3 <int>, clutch_start_4 <dbl>,`\
@@ -259,10 +259,10 @@
 `#> # A tibble: 4 × 2`\
 `#>   geno  longevity`\
 `#>   <fct>     <dbl>`\
-`#> 1 0          84.2`\
-`#> 2 1          99.0`\
-`#> 3 2          81.1`\
-`#> 4 3         104.`
+`#> 1 0          80.5`\
+`#> 2 1         100. `\
+`#> 3 2          82.2`\
+`#> 4 3         110.`
 
 ### From scratch with tradeoffs
 
