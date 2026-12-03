@@ -1,5 +1,5 @@
 ---
-title: "Standard errors and MCMC"
+title: "Prediction with standard errors"
 vignette: >
   %\VignetteIndexEntry{prediction-with-standard-errors-and-mcmc}
   %\VignetteEngine{quarto::html}
@@ -9,144 +9,141 @@ knitr:
     collapse: true
     comment: '#>'
 code-annotations: hover
-execute: 
+execute:
   cache: true
 embed-resources: true
 ---
 
-## Create a `lifelihoodData` object
+Standard errors describe the uncertainty of fitted parameters. With
+`se.fit = TRUE`, `lifelihood()` approximates the variance-covariance matrix
+using the inverse of the negative Hessian of the log-likelihood. This works
+when the optimum is well identified and the local curvature can be estimated
+reliably.
+
+## Prepare a survival model
+
+We use a reproducible sample of 100 individuals from `datapierrick`, following
+`dev/biais.R`. Only mortality is fitted, with a Weibull distribution; maturity
+and reproduction data are unnecessary here.
 
 ```{r}
 #| label: setup
 library(lifelihood)
-library(tidyverse)
+library(dplyr)
 
+set.seed(1)
 df <- datapierrick |>
-  as_tibble() |>
-  mutate(
-    par = as.factor(par),
-    geno = as.factor(geno),
-    spore = as.factor(spore),
-    block = rep(1:2, each = nrow(datapierrick) / 2)
-  )
-
-clutchs <- generate_clutch_vector(28)
+  mutate(par = as.factor(par), geno = as.factor(geno), block = 1L) |>
+  slice_sample(n = 100)
 
 lifelihoodData <- as_lifelihoodData(
   df = df,
-  matclutch = FALSE,
   sex = "sex",
   sex_start = "sex_start",
   sex_end = "sex_end",
-  maturity_start = "maturity_start",
-  maturity_end = "maturity_end",
-  clutchs = clutchs,
-  block = "block",
   mortality_start = "mortality_start",
   mortality_end = "mortality_end",
-  covariates = c("par", "spore"),
-  dist = data.frame(mortality = "wei", maturity = "gam", reproduction = "lgn")
+  covariates = c("par", "geno"),
+  dist = data.frame(mortality = "wei"),
+  block = "block"
 )
 
 config_se <- list(
   mortality = list(expt_death = "par", survival_param2 = 1)
 )
-
-config_mcmc <- list(
-  mortality = list(expt_death = "par", survival_param2 = 1),
-  maturity = list(expt_maturity = "par", maturity_param2 = 1),
-  reproduction = list(
-    expt_reproduction = "par",
-    reproduction_param2 = 1,
-    fitness = 1
-  )
-)
 ```
 
-## Standard errors
+## Request standard errors
 
-By default, lifelihood does not try to estimate standard errors. You can request them with the `se.fit` argument:
+By default, `lifelihood()` does not compute standard errors. Request them
+explicitly and use several optimization runs to check convergence toward the
+maximum likelihood optimum.
 
 ```{r}
-
-## Fail to compute standard errors due to absence of convergence to the ML optimum
-results_wrong <- lifelihood(
-  lifelihoodData = lifelihoodData,
-  config = config_se,
-  se.fit = TRUE,
-  seed = c(103, 349, 1213, 1283)
-)
-
-## Change seeds to converge to the ML optimum
 set.seed(123)
 results <- lifelihood(
-  lifelihoodData = lifelihoodData,
+  lifelihoodData,
   config = config_se,
   se.fit = TRUE,
-  n_fit = 5
+  n_fit = 10
 )
 
-## New model has better convergence
-logLik(results_wrong)
-logLik(results)
-
-summary(results)
+summary(results$all_models)
+results$se
 ```
 
-The estimates now include standard errors:
+The best runs should reach similar log-likelihoods. A failed Hessian calculation
+can reflect poor optimization, so check convergence before interpreting standard
+errors or changing the uncertainty method.
 
-```{r}
-results$effects |> as_tibble()
-```
+## Predict with standard errors
 
-## Prediction
-
-We can predict with standard errors.
-
-- Default scale
+On the link scale, `prediction()` returns the fitted value and its standard
+error for each individual.
 
 ```{r}
 prediction(results, "expt_death", se.fit = TRUE) |>
-  as_tibble() |>
-  sample_n(5)
+  head()
 ```
 
-- Response scale
+On the response scale, the standard error is computed using the delta method.
 
 ```{r}
 prediction(results, "expt_death", type = "response", se.fit = TRUE) |>
-  as_tibble() |>
-  sample_n(5)
+  head()
 ```
 
+An approximate 95% interval on the link scale is `fitted ± 1.96 * se.fitted`.
+A symmetric interval formed directly on the response scale can be misleading
+when the transformation is nonlinear or uncertainty is large.
 
-## SE fails with interaction model with MCMC
+## When standard errors fail {#se-fails-with-interaction-model-with-mcmc}
 
-> MCMC stands for **M**arkov **C**hain **M**onte **C**arlo.
-
-### Fitting with MCMC
+Now let the effect of `par` depend on `geno`, using the interaction `par * geno`.
+We still fit only survival, on exactly the same individuals.
 
 ```{r}
-results <- lifelihood(
-  lifelihoodData = lifelihoodData,
-  config = config_mcmc,
-  MCMC = 30
+config_interaction <- list(
+  mortality = list(expt_death = "par * geno", survival_param2 = 1)
 )
+
+set.seed(123)
+results_interaction <- lifelihood(
+  lifelihoodData,
+  config = config_interaction,
+  se.fit = TRUE,
+  n_fit = 10
+)
+
+is.null(results_interaction$vcov)
 ```
 
-### Visualization
-
-We can represent the confidence interval computed thanks to the standard errors:
+For this example, the Hessian calculation fails and the variance-covariance
+matrix is unavailable. Consequently, prediction with standard errors fails too:
 
 ```{r}
-plot_fitted_event_rate(
-  results,
-  interval_width = 10,
-  event = "mortality",
-  use_facet = TRUE,
-  groupby = "par",
-  xlab = "Age (days)",
-  ylab = "Fitted Mortality Rate",
-  se.fit = TRUE
-)
+#| error: true
+prediction(results_interaction, "expt_death", se.fit = TRUE)
 ```
+
+Inspect the combinations represented in the data:
+
+```{r}
+with(df, table(par, geno))
+```
+
+Some combinations are absent. Their interaction coefficients cannot be
+identified from these observations, which makes the full Hessian singular.
+An interaction does not automatically make standard errors fail, but sparse
+interaction models are a useful example of their limitations.
+
+For complex models where the Hessian approximation fails or is unreliable,
+MCMC sampling provides another way to obtain parameter intervals and prediction
+uncertainty. It does not create information about missing combinations: those
+coefficients still require care, and predictions should stay within observed
+combinations.
+
+Continue with [MCMC intervals and estimator properties](mcmc-and-estimator-properties.qmd)
+to fit this survival model with MCMC and compare `MCMC = 200` with a longer
+chain. The simulation diagnostic helps assess whether the sampling effort is
+sufficient for the intervals being used.

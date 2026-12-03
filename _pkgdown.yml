@@ -28,6 +28,7 @@ articles:
     contents:
       - prediction
       - prediction-with-standard-errors-and-mcmc
+      - mcmc-and-estimator-properties
   - title: Simulation
     navbar: Simulation
     contents:
