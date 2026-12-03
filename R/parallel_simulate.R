@@ -112,7 +112,7 @@ compare_simulation_with_model <- function(
 #' - `mse`: mean squared difference between the simulated estimates and
 #'   `expected`.
 #' - `variance`: sample variance of the simulated estimates, using the
-#'   `n - 1` denominator.
+#'   `n - 1` denominator; `NA` with only one replicate.
 #' - `mcmc_ci_coverage`: present only when the original fit used `MCMC > 0`.
 #' - `se_ci_coverage`: present only when the original fit used
 #'   `se.fit = TRUE`.
@@ -137,6 +137,31 @@ parallel_simulation <- function(
 ) {
   check_lifelihoodResults(results)
   if (
+    !is.numeric(parallel_seeds) ||
+      is.complex(parallel_seeds) ||
+      length(parallel_seeds) == 0 ||
+      anyNA(parallel_seeds) ||
+      !all(is.finite(parallel_seeds)) ||
+      any(abs(parallel_seeds) > .Machine$integer.max) ||
+      any(parallel_seeds != trunc(parallel_seeds))
+  ) {
+    stop(
+      "`parallel_seeds` must be a non-empty vector of integers.",
+      call. = FALSE
+    )
+  }
+  if (
+    !is.numeric(n_fit) ||
+      is.complex(n_fit) ||
+      length(n_fit) != 1 ||
+      is.na(n_fit) ||
+      !is.finite(n_fit) ||
+      n_fit < 1 ||
+      n_fit != trunc(n_fit)
+  ) {
+    stop("`n_fit` must be a single positive integer.", call. = FALSE)
+  }
+  if (
     isTRUE(results$group_by_group) || isTRUE(results$lifelihoodData$matclutch)
   ) {
     stop(
@@ -160,20 +185,24 @@ parallel_simulation <- function(
       visits,
       n_fit
     )
-    fit_effects <- coef(fit)
+    fit_effects <- coef(fit)[effect_names]
 
     output <- list(estimate = fit_effects)
     if (MCMC > 0) {
       ci <- results$mcmc_ci
-
-      # proportion of simulations within the confidence intervals
-      output$mcmc_covered <- ci$mcmc_lower <= fit_effects &
-        fit_effects <= ci$mcmc_upper
+      output$mcmc_covered <- rep(NA, length(expected))
+      if (!is.null(ci)) {
+        ci <- ci[match(effect_names, ci$name), ]
+        output$mcmc_covered <- ci$mcmc_lower <= fit_effects &
+          fit_effects <= ci$mcmc_upper
+      }
     }
     if (se.fit) {
-      margin <- stats::qnorm(0.975) * results$se
-      # proportion of simulations within the confidence intervals
-      output$se_covered <- abs(fit_effects - expected) <= margin
+      output$se_covered <- rep(NA, length(expected))
+      if (!is.null(results$se)) {
+        margin <- stats::qnorm(0.975) * results$se[effect_names]
+        output$se_covered <- abs(fit_effects - expected) <= margin
+      }
     }
     output
   })
@@ -194,7 +223,11 @@ parallel_simulation <- function(
       expected = expected,
       bias = bias,
       mse = rowMeans(errors^2),
-      variance = rowMeans((errors - bias)^2) * n / (n - 1)
+      variance = if (n > 1) {
+        rowMeans((errors - bias)^2) * n / (n - 1)
+      } else {
+        rep(NA_real_, length(expected))
+      }
     )
   )
 

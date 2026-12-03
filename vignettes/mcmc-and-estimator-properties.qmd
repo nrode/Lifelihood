@@ -1,0 +1,290 @@
+---
+title: "MCMC intervals and estimator properties"
+vignette: >
+  %\VignetteIndexEntry{mcmc-and-estimator-properties}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+code-annotations: hover
+execute:
+  cache: true
+embed-resources: true
+---
+
+The [standard errors vignette](prediction-with-standard-errors-and-mcmc.qmd)
+shows a survival model for which `se.fit = TRUE` cannot provide a
+variance-covariance matrix. Here we use **Markov chain Monte Carlo (MCMC)**
+sampling to obtain intervals without inverting that Hessian, then use
+`plot_estimator_properties()` to compare a short chain (`MCMC = 200`) with a
+longer chain (`MCMC = 5000`).
+
+The aim is to check whether increasing MCMC sampling changes interval coverage
+enough to matter. A larger value is not automatically sufficient: the answer
+depends on the model, the data, and how well the chain explores the parameters.
+
+## Fit only survival, with an interaction
+
+This reproduces the example in `dev/biais.R`: 100 individuals from
+`datapierrick`, a Weibull mortality distribution, and `par * geno` on
+`expt_death`. No maturity or reproduction model is fitted.
+
+```{r}
+#| label: setup
+library(lifelihood)
+library(dplyr)
+library(ggplot2)
+
+set.seed(1)
+df <- datapierrick |>
+  mutate(par = as.factor(par), geno = as.factor(geno), block = 1L) |>
+  slice_sample(n = 100)
+
+lifelihoodData <- as_lifelihoodData(
+  df = df,
+  sex = "sex",
+  sex_start = "sex_start",
+  sex_end = "sex_end",
+  mortality_start = "mortality_start",
+  mortality_end = "mortality_end",
+  covariates = c("par", "geno"),
+  dist = data.frame(mortality = "wei"),
+  block = "block"
+)
+
+config <- list(
+  mortality = list(expt_death = "par * geno", survival_param2 = 1)
+)
+
+with(df, table(par, geno))
+```
+
+Some `par`–`geno` combinations are absent. MCMC can still run, but their
+interaction coefficients remain unidentified: their intervals depend on the
+parameter bounds. More iterations cannot fix this. Interpret the comparison
+primarily for effects informed by observed combinations, and avoid predictions
+for combinations absent from the sample.
+
+This example can therefore produce parameter-bound warnings and warnings about
+the MCMC covariance estimate. Keep these warnings in view: obtaining samples
+and predictions does not establish that every coefficient is estimated reliably.
+
+### A short MCMC
+
+`MCMC` controls the number of retained samples, independently of the 100
+individuals in the dataset. `n_fit` controls the number of optimization runs.
+We request the default 95% intervals explicitly.
+
+```{r}
+set.seed(123)
+results_short <- lifelihood(
+  lifelihoodData,
+  config = config,
+  MCMC = 200,
+  prob = c(0.025, 0.975),
+  n_fit = 10
+)
+```
+
+### A longer MCMC
+
+Keep the data, model, and optimization settings unchanged. Reuse the seeds of
+the best short-chain fit for a single longer-chain run. Compare the retained
+log-likelihoods and coefficients as well. In the current implementation,
+reported coefficients can change with MCMC sampling even when the reported
+maximum log-likelihood is unchanged. Below, we use a separate fit without MCMC
+as a common simulation reference, so this does not change the simulated data
+between the two interval comparisons.
+
+```{r}
+results_long <- lifelihood(
+  lifelihoodData,
+  config = config,
+  MCMC = 5000,
+  prob = c(0.025, 0.975),
+  seeds = results_short$seeds
+)
+
+c(short = logLik(results_short), long = logLik(results_long))
+cbind(short = coef(results_short), long = coef(results_long))
+
+# The longer run reproduces the short chain before continuing sampling.
+identical(mcmc(results_short), head(mcmc(results_long), 200))
+```
+
+## Predict using MCMC
+
+Unlike prediction with `se.fit = TRUE` in the previous vignette, this call uses
+the MCMC samples and succeeds without a Hessian-based variance-covariance
+matrix. Predictions below are for the observed individuals.
+
+```{r}
+prediction(
+  results_long,
+  "expt_death",
+  type = "response",
+  mcmc.fit = TRUE
+) |>
+  head()
+```
+
+The returned `mcmc_se` is the Monte Carlo standard error of the sampled mean;
+it is not the standard deviation of the parameter distribution or a confidence
+interval half-width. Parameter interval endpoints are available separately:
+
+```{r}
+results_long$mcmc_ci
+```
+
+## Simulate and refit the model
+
+`parallel_simulation()` simulates life histories from the fitted model and
+refits that same model on each simulated dataset. Setting
+`estimator_properties = TRUE` also computes bias, precision, and interval
+coverage diagnostics.
+
+First fit the same model without MCMC, reusing the seeds selected above. This
+provides a common set of reference coefficients. Simulate 100 datasets from
+this reference and use ten optimization runs for each refit. The simulation
+step can take several minutes.
+If refits report inconsistent optimization results, increase `n_fit` before
+drawing conclusions from coverage: poor optimization can also distort this
+diagnostic.
+
+```{r}
+visits <- data.frame(block = 1L, visit = seq(0, 1000, by = 0.1))
+simulation_seeds <- 1:100
+
+results_reference <- lifelihood(
+  lifelihoodData,
+  config = config,
+  seeds = results_short$seeds
+)
+
+simulation_reference <- parallel_simulation(
+  results_reference,
+  parallel_seeds = simulation_seeds,
+  visits = visits,
+  estimator_properties = TRUE,
+  n_fit = 10
+)
+```
+
+When a fit has MCMC samples, `parallel_simulation()` normally computes its MCMC
+coverage directly. Here we deliberately hold the simulated estimates fixed
+and compare them with each fit's intervals. The helper below applies the same
+coverage calculation to both interval sets, matching coefficients by name.
+
+```{r}
+with_mcmc_coverage <- function(simulation, results) {
+  estimates <- as.matrix(simulation$estimated_effects)
+  intervals <- results$mcmc_ci
+  intervals <- intervals[match(rownames(estimates), intervals$name), ]
+  simulation$estimator_properties$mcmc_ci_coverage <- rowMeans(
+    estimates >= intervals$mcmc_lower & estimates <= intervals$mcmc_upper
+  )
+  simulation
+}
+
+simulation_short <- with_mcmc_coverage(simulation_reference, results_short)
+simulation_long <- with_mcmc_coverage(simulation_reference, results_long)
+```
+
+Here, **coverage** means the proportion of refitted estimates that lie inside
+the **original fit's fixed interval**, separately for each coefficient. The
+refits do not run their own MCMC chains. This is a diagnostic of the original
+interval against the simulated estimator distribution, rather than the usual
+repeated-sampling coverage in which each replicate's interval must contain a
+known reference value.
+
+## Read `plot_estimator_properties()`
+
+Each small point is one refitted estimate minus the original coefficient. The
+violin summarizes that error distribution; its spread describes precision. The
+white point is the mean error, or estimated bias, and the dotted line marks
+zero error. The percentages on the right are the coverage diagnostic.
+
+We use `relative = FALSE` to show errors on the coefficient scale and give both
+plots the same horizontal limits. `coverage = "mcmc"` explicitly selects MCMC
+intervals instead of relying on the default `"auto"` selection.
+
+```{r}
+#| label: estimator-properties-short
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "Estimation errors across 100 simulated datasets, with coverage labels for the original 200-sample MCMC intervals."
+errors <- sweep(
+  as.matrix(simulation_reference$estimated_effects),
+  1,
+  simulation_reference$estimator_properties$expected
+)
+error_limits <- range(c(0, errors), finite = TRUE)
+
+plot_estimator_properties(
+  simulation_short,
+  relative = FALSE,
+  coverage = "mcmc"
+) +
+  coord_cartesian(xlim = error_limits) +
+  labs(title = "Interval coverage with MCMC = 200")
+```
+
+```{r}
+#| label: estimator-properties-long
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "Estimation errors across 100 simulated datasets, with coverage labels for the original 5000-sample MCMC intervals."
+plot_estimator_properties(
+  simulation_long,
+  relative = FALSE,
+  coverage = "mcmc"
+) +
+  coord_cartesian(xlim = error_limits) +
+  labs(title = "Interval coverage with MCMC = 5000")
+```
+
+Both plots use exactly the same error distribution and reference coefficients;
+only the intervals used for the coverage labels differ. Compare those labels
+and the interval widths directly:
+
+```{r}
+coverage_comparison <- data.frame(
+  effect = rownames(simulation_short$estimator_properties),
+  coverage_200 = simulation_short$estimator_properties$mcmc_ci_coverage,
+  coverage_5000 = simulation_long$estimator_properties$mcmc_ci_coverage,
+  width_200 = results_short$mcmc_ci$mcmc_upper -
+    results_short$mcmc_ci$mcmc_lower,
+  width_5000 = results_long$mcmc_ci$mcmc_upper -
+    results_long$mcmc_ci$mcmc_lower
+)
+
+knitr::kable(coverage_comparison, digits = 3)
+```
+
+With these seeds, coverage for `eff_expt_death_par_1` changes from 91% to 93%,
+whereas coverage for `int_survival_param2` changes from 67% to 69%. The latter
+remains far below 95%: this example does **not** justify declaring 5000 samples
+sufficient. Inspect the estimated bias and refit convergence warnings as well;
+increasing MCMC alone has not resolved the poor calibration.
+
+## Is MCMC sampling sufficient?
+
+For a nominal 95% interval, coverage well below 95% flags an interval that is
+too narrow or displaced relative to the simulated estimates. If a longer chain
+moves that coverage closer to 95% and stabilizes interval endpoints, the short
+chain was insufficient for that coefficient. Improvement need not occur for
+every coefficient in a single comparison. Coverage near 100% can also reflect
+very wide, uninformative intervals, especially for missing interaction cells.
+
+With 100 simulation replicates, the Monte Carlo standard error of a proportion
+near 95% is about 2.2 percentage points (`sqrt(0.95 * 0.05 / 100)`). Small changes
+in the labels should therefore be interpreted cautiously; increase the number
+of simulation seeds for a more precise assessment.
+
+Use this plot to assess whether the chosen MCMC effort is adequate, together
+with stability across longer chains and independent seeds. Check optimization
+convergence and chain exploration as well: this coverage diagnostic alone does
+not prove MCMC convergence or validate the survival model. Persistent problems
+may require a simpler, identifiable model rather than more MCMC samples.

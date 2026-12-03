@@ -4,7 +4,7 @@
 \alias{compare_simulation_with_model}
 \title{Simulate from a fitted model and refit it on the simulated data}
 \usage{
-compare_simulation_with_model(results, seed, visits, n_fit, MCMC, se.fit)
+compare_simulation_with_model(results, seed, visits, n_fit)
 }
 \arguments{
 \item{results}{A fitted \code{lifelihoodResults} object.}
@@ -14,8 +14,6 @@ compare_simulation_with_model(results, seed, visits, n_fit, MCMC, se.fit)
 \item{visits}{Optional visit schedule used to censor the simulated events.}
 
 \item{n_fit}{Number of optimization runs per simulated dataset.}
-
-\item{MCMC, se.fit}{Settings passed to \code{\link[=lifelihood]{lifelihood()}} to obtain intervals.}
 }
 \value{
 A fitted \code{lifelihoodResults} object for the simulated dataset.

@@ -216,7 +216,6 @@ refit <- lifelihood(
   config = simulation_config,
   param_bounds_df = pseudo_results$param_bounds_df,
   raise_estimation_warning = FALSE,
-  delete_temp_files = FALSE,
   n_fit = 3
 )
 ```

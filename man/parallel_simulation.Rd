@@ -44,7 +44,7 @@ for that effect.
 \item \code{mse}: mean squared difference between the simulated estimates and
 \code{expected}.
 \item \code{variance}: sample variance of the simulated estimates, using the
-\code{n - 1} denominator.
+\code{n - 1} denominator; \code{NA} with only one replicate.
 \item \code{mcmc_ci_coverage}: present only when the original fit used \code{MCMC > 0}.
 \item \code{se_ci_coverage}: present only when the original fit used
 \code{se.fit = TRUE}.
