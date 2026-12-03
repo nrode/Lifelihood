@@ -97,6 +97,57 @@ An approximate 95% interval on the link scale is `fitted ± 1.96 * se.fitted`.
 A symmetric interval formed directly on the response scale can be misleading
 when the transformation is nonlinear or uncertainty is large.
 
+## Check coverage of the 95% intervals
+
+For this model, `par` is the only covariate. We can use
+`plot_estimator_properties()` to assess the approximate 95% intervals computed
+as each original coefficient plus or minus 1.96 standard errors, on the link
+scale.
+
+Simulate 100 datasets from the fitted model and refit the same model to each
+dataset. Each refit uses ten optimization runs. The simulation step can take
+several minutes; check any convergence warnings before interpreting coverage.
+
+```{r}
+#| label: se-interval-simulation
+visits <- data.frame(block = 1L, visit = seq(0, 1000, by = 0.1))
+
+simulation_se <- parallel_simulation(
+  results,
+  parallel_seeds = 1:100,
+  visits = visits,
+  estimator_properties = TRUE,
+  n_fit = 10
+)
+```
+
+```{r}
+#| label: se-interval-coverage
+#| fig-width: 10
+#| fig-height: 5
+#| fig-alt: "Estimation errors for the survival model with par as its only covariate, with percentages showing coverage of the original 95% standard-error intervals across 100 simulated datasets."
+plot_estimator_properties(
+  simulation_se,
+  relative = FALSE,
+  coverage = "se"
+) +
+  ggplot2::labs(title = "Coverage of 95% standard-error intervals")
+```
+
+Each small point represents a refitted estimate minus the original coefficient;
+the white point marks the mean error, or estimated bias. The percentages show
+the proportion of refitted estimates inside the **original model's fixed 95%
+interval**. The refits do not compute their own standard errors, so this is not
+the usual repeated-sampling coverage of a known value by each replicate's own
+interval.
+
+Coverage close to 95% supports the calibration of the original intervals for
+this simulated estimator distribution. Low coverage can reflect bias or
+intervals that are too narrow or displaced. With 100 simulations, a proportion
+near 95% has a Monte Carlo standard error of about 2.2 percentage points, so
+small differences from 95% should be interpreted cautiously. Computing standard
+errors successfully does not, by itself, guarantee well-calibrated intervals.
+
 ## When standard errors fail {#se-fails-with-interaction-model-with-mcmc}
 
 Now let the effect of `par` depend on `geno`, using the interaction `par * geno`.
